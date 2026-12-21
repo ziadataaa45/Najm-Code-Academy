@@ -25,7 +25,7 @@
   <p id="intro"></p>
 </div>
 
-<section class="sec" id="legendCard">
+<!-- <section class="sec" id="legendCard">
   <div class="pill"><div class="n ws-ic">🎨</div><div class="t">مفتاح ألوان الكود</div></div>
   <p class="lg-intro">يلوّن المحرر كل نوع من الكلمات بلون مختلف ليسهّل عليك قراءة الكود:</p>
   <div class="lg-grid">
@@ -36,7 +36,7 @@
     <div class="lg-item"><code class="lg-s"><span class="tk-fn">print</span>()</code><span class="lg-t">دالة (Function)</span></div>
     <div class="lg-item"><code class="lg-s"><span class="tk-cm"># note</span></code><span class="lg-t">تعليق (Comment)</span></div>
   </div>
-</section>
+</section> -->
 
 <section class="sec" id="edCard">
   <div class="pill"><div class="n ws-ic">&lt;/&gt;</div><div class="t">اكتب كودك وشغّله</div></div>
@@ -53,6 +53,8 @@
     <button class="ws-btn run" id="run" type="button" disabled>▶ تشغيل</button>
     <button class="ws-btn ghost" id="clearOut" type="button">مسح الناتج</button>
     <button class="ws-btn ghost" id="clearCode" type="button">مسح الكود</button>
+    <button class="ws-btn ghost" id="copyCode" type="button">📋 نسخ الكود</button>
+    <button class="ws-btn ghost" id="saveFile" type="button">⬇ تحميل main.py</button>
   </div>
   <div class="term"><div class="tl">Terminal</div><pre id="term"></pre></div>
   <div class="fb" id="fb" role="status" aria-live="polite"></div>
@@ -97,8 +99,15 @@ class NeedInput(BaseException):
     pass
 
 
+import random
+SEED = [0]
+
+
 def run_code(code, inputs_json='[]'):
     inputs = json.loads(inputs_json)
+    if not inputs:
+        SEED[0] = random.SystemRandom().random()
+    random.seed(SEED[0])
     pos = [0]
     res = {'out': '', 'trace': '', 'kind': '', 'line': None, 'need_input': False}
     buf = io.StringIO()
@@ -380,7 +389,7 @@ function waitInput(){
 }
 
 /* ---------- التشغيل ---------- */
-const norm = c => c.replace(/\r/g,'').replace(/[\u201C\u201D\u201E\u201F]/g,'"').replace(/[\u2018\u2019\u201A\u201B]/g,"'").replace(/\u00A0/g,' ').replace(/\u060C/g,',');
+const norm = c => c.replace(/\r/g,'').replace(/[\u201C\u201D\u201E\u201F]/g,'"').replace(/[\u2018\u2019\u201A\u201B]/g,"'").replace(/\u00A0/g,' ');
 const ERR_AR = {
   IndentationError: 'هناك مسافات زائدة أو ناقصة في بداية سطر. تأكد من محاذاة الأسطر.',
   SyntaxError: 'هناك خطأ في كتابة الكود. راجع علامات الاقتباس والأقواس والنقطتين.',
@@ -395,7 +404,7 @@ const ERR_AR = {
   RuntimeError: 'ظهر خطأ أثناء تشغيل الكود. راجع الرسالة في الـ Terminal.'
 };
 async function run(){
-  if(!ready) return;
+  if(!ready || $('run').disabled) return;
   const fb=$('fb'), term=$('term');
   const code=norm(ed.value);
   $('run').disabled=true; term.className=''; term.textContent='… جاري التشغيل'; fb.className='fb'; fb.textContent='';
@@ -424,6 +433,26 @@ async function run(){
 $('run').onclick=run;
 $('clearOut').onclick=()=>{ if(inputCancel) inputCancel(); $('term').textContent=''; $('term').className=''; $('fb').className='fb'; $('fb').textContent=''; };
 $('clearCode').onclick=()=>{ if(!ed.value.trim() || confirm('هل تريد مسح الكود؟')){ if(inputCancel) inputCancel(); ed.value=''; saveCode(); ed.focus(); } };
+
+$('copyCode').onclick = async () => {
+  const b = $('copyCode');
+  try{
+    await navigator.clipboard.writeText(ed.value);
+    b.textContent = '✓ اتنسخ';
+  }catch(e){
+    ed.select();
+    b.textContent = 'اضغط Ctrl + C';
+  }
+  setTimeout(()=>{ b.textContent = '📋 نسخ الكود'; }, 1500);
+};
+$('saveFile').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ed.value], {type:'text/x-python'}));
+  a.download = 'main.py';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+};
+
 startWorker();
 
 </script>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخطط التنقل حسب الطقس | Najm Code Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/workshop_style.css">
+<link rel="stylesheet" href="CSS/compiler_style.css">
+<style>#tests{list-style:none;padding:0}#tests li{padding:4px 0}#tests .p{color:#1a8f4c}#tests .f{color:#c0392b}</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <img class="laptop" src="assets/header_right_logo.png" alt="صورة الهيدر اليمنى">
+  <div class="title"><h1>لاب: مخطط التنقل حسب الطقس</h1><h2>تطبيق على الجمل الشرطية في <span><bdi>Python</bdi></span></h2></div>
+  <div class="logo"><div class="najm">Najm</div><div class="ca">Code Academy</div>
+    <svg class="sw" viewBox="0 0 190 10"><path d="M2 6 Q60 12 188 2" stroke="#5b3fd0" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+</header>
+<div class="intro fade show">
+  <svg class="bulb" viewBox="0 0 70 80"><g stroke="#f5b82e" stroke-width="3" stroke-linecap="round"><path d="M35 3v8M8 18l6 5M62 18l-6 5M2 40h8M60 40h8"/></g><circle cx="35" cy="38" r="20" fill="#ffd54a"/><rect x="26" y="56" width="18" height="12" rx="3" fill="#3a46c8"/></svg>
+  <p>في هذا اللاب ستحدد إذا كان التنقل ممكنًا حسب الطقس والمسافة ووسيلة المواصلات. اكتب الكود بنفسك، ثم اضغط «تحقق» حتى تنجح في كل الاختبارات.</p>
+</div>
+
+<section class="sec">
+  <div class="pill"><div class="n">1</div><div class="t">المطلوب</div></div>
+  <div class="txt">
+    <p>أنشئ المتغيرات التالية:</p>
+    <p><bdi>distance_mi</bdi>: رقم يمثل المسافة بالميل.<br>
+    <bdi>is_raining</bdi>: قيمة منطقية، هل الجو ممطر؟<br>
+    <bdi>has_bike</bdi>: قيمة منطقية، هل لديك دراجة؟<br>
+    <bdi>has_car</bdi>: قيمة منطقية، هل لديك سيارة؟<br>
+    <bdi>has_ride_share_app</bdi>: قيمة منطقية، هل لديك تطبيق توصيل؟</p>
+    <div class="ws-task">🎯 استخدم <bdi>if</bdi> و<bdi>elif</bdi> و<bdi>else</bdi> لفحص المسافة بترتيب تصاعدي، ومعها عامل منطقي واحد على الأقل (<bdi>and</bdi> أو <bdi>or</bdi> أو <bdi>not</bdi>).</div>
+    <p>1. إذا كانت <bdi>distance_mi</bdi> قيمة <bdi>falsy</bdi> اطبع <bdi>False</bdi>.<br>
+    2. إذا كانت المسافة ميلًا واحدا أو أقل اطبع <bdi>True</bdi> فقط عند عدم وجود مطر، وإلا <bdi>False</bdi>.<br>
+    3. إذا كانت المسافة أكبر من <bdi>1</bdi> وحتى <bdi>6</bdi> أميال اطبع <bdi>True</bdi> فقط مع وجود دراجة وعدم وجود مطر، وإلا <bdi>False</bdi>.<br>
+    4. إذا كانت المسافة أكبر من <bdi>6</bdi> أميال اطبع <bdi>True</bdi> مع وجود سيارة أو تطبيق توصيل، وإلا <bdi>False</bdi>.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="pill"><div class="n ws-ic">&lt;/&gt;</div><div class="t">اكتب الكود وجرّبه</div></div>
+  <div class="pystat loading" id="pystat"><span class="spin"></span> جاري تجهيز Python…</div>
+  <div class="ed">
+    <div class="bar"><i></i><i></i><i></i><span>main.py</span></div>
+    <textarea id="code" class="code-in" dir="ltr" rows="14" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="# اكتب الكود هنا" aria-label="محرر كود Python"></textarea>
+  </div>
+  <div class="ws-btns">
+    <button class="ws-btn run" id="run" type="button" disabled>▶ تشغيل</button>
+    <button class="ws-btn chk" id="check" type="button" disabled>✓ تحقق</button>
+    <button class="ws-btn ghost" id="hintBtn" type="button">💡 تلميح</button>
+    <button class="ws-btn ghost" id="reset" type="button">↺ إعادة</button>
+  </div>
+  <div class="hintbox" id="hint" hidden>💡 ابدأ بفحص <bdi>not distance_mi</bdi>، ثم <bdi>elif</bdi> للميل الواحد، ثم <bdi>elif</bdi> للستة أميال، ثم <bdi>else</bdi>.</div>
+  <div class="term"><div class="tl">Terminal</div><pre id="term"></pre></div>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div>
+  <ul id="tests"></ul>
+</section>
+
+<div class="ws-home"><a class="ws-btn ghost" href="index.html">العودة للصفحة الرئيسية</a></div>
+
+<div class="note fade show" id="noteBox" style="display:none">
+  <p>أنهيت اللاب! طبّقت جمل <bdi>if</bdi> و<bdi>elif</bdi> و<bdi>else</bdi>، والعوامل المنطقية، وصدق القيم.</p>
+</div>
+<footer><img alt="Najm Code Academy" src="assets/footer_logo.png"></footer>
+</div>
+<script src="JS/najm-tools.js"></script>
+<script src="JS/najm-editor.js"></script>
+
+<script type="text/python" id="helper">
+import ast, io, json, contextlib
+NAMES = ["distance_mi","is_raining","has_bike","has_car","has_ride_share_app"]
+
+def run(src, values=None):
+    tree = ast.parse(src)
+    if values:
+        for node in tree.body:
+            if isinstance(node, ast.Assign):
+                for t in node.targets:
+                    if isinstance(t, ast.Name) and t.id in values:
+                        node.value = ast.copy_location(ast.Constant(values[t.id]), node.value)
+    env, buf, err = {}, io.StringIO(), ""
+    with contextlib.redirect_stdout(buf):
+        try:
+            exec(compile(tree, "main.py", "exec"), env)
+        except Exception as e:
+            err = type(e).__name__ + ": " + str(e)
+    return env, buf.getvalue(), err
+
+def check(src):
+    try:
+        nodes = list(ast.walk(ast.parse(src)))
+    except SyntaxError as e:
+        return json.dumps({"out": f"SyntaxError: {e.msg} (line {e.lineno})", "res": [False]*24})
+    env, out, err = run(src)
+    res = []
+    for i, n in enumerate(NAMES):
+        res.append(n in env)
+        v = env.get(n)
+        res.append(type(v) in (int, float) if i == 0 else type(v) is bool)
+    res.append(any(isinstance(x, ast.If) for x in nodes))
+    res.append(any(isinstance(x, ast.If) and len(x.orelse) == 1 and isinstance(x.orelse[0], ast.If) for x in nodes))
+    res.append(any(isinstance(x, ast.BoolOp) or (isinstance(x, ast.UnaryOp) and isinstance(x.op, ast.Not)) for x in nodes))
+    res.append(any(isinstance(x, ast.Call) and getattr(x.func, "id", "") == "print" for x in nodes))
+    # distance, rain, bike, car, app, expected
+    cases = [(0,False,True,True,True,"False"), (1,False,False,False,False,"True"), (1,True,True,True,True,"False"),
+             (3,True,False,True,True,"False"), (6,False,False,True,True,"False"), (6,False,True,False,False,"True"),
+             (3,True,True,True,True,"False"), (10,True,False,False,True,"True"), (10,True,False,True,False,"True"),
+             (10,False,True,False,False,"False")]
+    for *vals, want in cases:
+        _, o, e = run(src, dict(zip(NAMES, vals)))
+        res.append(not e and o.strip() == want)
+    return json.dumps({"out": out + err, "res": res})
+
+def handle(src, check_it):
+    if check_it:
+        return check(src)
+    _, out, err = run(src) if _ok(src) else ({}, "", _err(src))
+    return json.dumps({"out": out + err, "res": None})
+
+def _ok(src):
+    return not _err(src)
+
+def _err(src):
+    try:
+        ast.parse(src)
+        return ""
+    except SyntaxError as e:
+        return f"{type(e).__name__}: {e.msg} (line {e.lineno})"
+
+
+</script>
+<script>
+const SAVE_PROGRESS = true;
+const KEY = 'najm-lab-travel-weather-v1';
+const PY_BASE = 'https://cdn.jsdelivr.net/pyodide/v0.25.1/full/';
+const TESTS = ["أنشئ متغيرًا اسمه distance_mi", "أسند رقمًا إلى distance_mi", "أنشئ متغيرًا اسمه is_raining", "أسند قيمة منطقية إلى is_raining", "أنشئ متغيرًا اسمه has_bike", "أسند قيمة منطقية إلى has_bike", "أنشئ متغيرًا اسمه has_car", "أسند قيمة منطقية إلى has_car", "أنشئ متغيرًا اسمه has_ride_share_app", "أسند قيمة منطقية إلى has_ride_share_app", "استخدم جملة if", "استخدم elif", "استخدم and أو or أو not", "استخدم print()", "مسافة falsy تطبع False", "ميل أو أقل بدون مطر: True", "ميل أو أقل مع مطر: False", "من 1 إلى 6 أميال، مطر وبدون دراجة: False", "من 1 إلى 6 أميال، بدون مطر وبدون دراجة: False", "من 1 إلى 6 أميال، مع دراجة وبدون مطر: True", "من 1 إلى 6 أميال، مع دراجة ومطر: False", "أكثر من 6 أميال مع تطبيق توصيل: True", "أكثر من 6 أميال مع سيارة: True", "أكثر من 6 أميال بدون سيارة أو تطبيق: False"];
+const $ = id => document.getElementById(id);
+
+let st = {code:'', res:null};
+if(SAVE_PROGRESS){
+  try{ const o = JSON.parse(localStorage.getItem(KEY)||'null'); if(o && typeof o.code==='string') st = o; }catch(e){}
+}
+const save = () => { if(!SAVE_PROGRESS) return; try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+
+function renderTests(){
+  const r = st.res;
+  $('tests').innerHTML = TESTS.map((t,i)=>`<li class="${r?(r[i]?'p':'f'):''}">${r?(r[i]?'✓':'✗'):'○'} ${i+1}. <bdi>${t}</bdi></li>`).join('');
+  const n = r ? r.filter(Boolean).length : 0;
+  $('noteBox').style.display = n===TESTS.length ? '' : 'none';
+  $('fb').className = r ? (n===TESTS.length?'fb ok':'fb no') : 'fb';
+  $('fb').textContent = r ? `نجحت في ${n} من ${TESTS.length} اختبارًا.` : '';
+}
+
+const workerSrc = `importScripts('${PY_BASE}pyodide.js');
+let py;
+const boot=(async()=>{try{py=await loadPyodide({indexURL:'${PY_BASE}'});py.runPython(${JSON.stringify($('helper').textContent)});postMessage({type:'ready'});}catch(e){postMessage({type:'fatal'});}})();
+onmessage=async e=>{await boot;try{py.globals.set('c',e.data.code);postMessage({type:'result',res:JSON.parse(py.runPython('handle(c,'+(e.data.check?'True':'False')+')'))});}catch(err){postMessage({type:'result',res:{out:String(err),res:null}});}};`;
+let worker, timer;
+function setStatus(kind){
+  $('pystat').className='pystat '+kind;
+  $('pystat').innerHTML = kind==='loading' ? '<span class="spin"></span> جاري تجهيز Python…'
+    : kind==='ready' ? '✓ Python جاهزة، اكتب الكود وجرّبه.' : 'تعذّر تحميل Python. تأكد من الإنترنت ثم أعد تحميل الصفحة.';
+  $('run').disabled = $('check').disabled = kind!=='ready';
+}
+function startWorker(){
+  setStatus('loading');
+  worker = new Worker(URL.createObjectURL(new Blob([workerSrc],{type:'text/javascript'})));
+  worker.onmessage = e => {
+    const d = e.data;
+    if(d.type==='ready') return setStatus('ready');
+    if(d.type==='fatal') return setStatus('fail');
+    clearTimeout(timer); setStatus('ready');
+    $('term').textContent = d.res.out || '(لا يوجد ناتج مطبوع)';
+    if(d.res.res){ st.res = d.res.res; save(); renderTests(); }
+  };
+}
+function exec(check){
+  $('run').disabled = $('check').disabled = true;
+  $('term').textContent = '… جاري التشغيل';
+  timer = setTimeout(()=>{ worker.terminate(); startWorker(); $('term').textContent='استغرق الكود وقتًا طويلًا فتم إيقافه.'; }, 12000);
+  worker.postMessage({code:$('code').value.replace(/[\u201C\u201D]/g,'"').replace(/[\u2018\u2019]/g,"'"), check});
+}
+$('run').onclick = () => exec(false);
+$('check').onclick = () => exec(true);
+$('hintBtn').onclick = () => $('hint').hidden = !$('hint').hidden;
+$('reset').onclick = () => {
+  if(!confirm('هل تريد مسح الكود؟')) return;
+  st = {code:'', res:null}; save(); $('code').value=''; $('term').textContent=''; renderTests();
+};
+$('code').addEventListener('input',()=>{ st.code=$('code').value; save(); });
+$('code').addEventListener('keydown',e=>{
+  if(e.key!=='Tab'||e.shiftKey) return;
+  e.preventDefault();
+  e.target.setRangeText('    ',e.target.selectionStart,e.target.selectionEnd,'end');
+  st.code=e.target.value; save();
+});
+$('code').value = st.code;
+renderTests();
+startWorker();
+</script>
+</body>
+</html>

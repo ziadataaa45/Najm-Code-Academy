@@ -6,6 +6,7 @@
 <title>Najm Code Academy</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="CSS/workshop_style.css">
+<link rel="stylesheet" href="CSS/compiler_style.css">
 </head>
 <body>
 <div class="page">
@@ -61,6 +62,7 @@
 </div>
 
 <script src="JS/najm-tools.js"></script>
+<script src="JS/najm-editor.js"></script>
 <script>
 /* ============================================================
    ✏️ هنا تعدّل محتوى الورشة (الخطوات). كل خطوة فيها:
@@ -336,11 +338,15 @@ $('reset').onclick=()=>{
   $('term').textContent=''; $('fb').className='fb'; $('fb').textContent='';
 };
 $('hintBtn').onclick=()=>{
-  const h=$('hint'); const s=WS.steps[st.cur];
-  if(!h.hidden){h.hidden=true;return;}
+  const h=$('hint');
+  const s=WS.steps[st.cur];
+
+  if(!h.hidden){
+    h.hidden=true;
+    return;
+  }
   h.hidden=false;
-  h.innerHTML=`<div>💡 ${bi(s.hint)}</div><button type="button" class="ws-btn ghost small" id="showAns">عرض الحل</button><pre class="ws-ex" id="ans" hidden>${hlBlock(s.answer)}</pre>`;
-  $('showAns').onclick=()=>{const a=$('ans');a.hidden=!a.hidden;$('showAns').textContent=a.hidden?'عرض الحل':'إخفاء الحل';};
+  h.innerHTML=`<div>💡 ${bi(s.hint)}</div>`;
 };
 $('code').addEventListener('input',()=>{st.codes[st.cur]=$('code').value; save();});
 $('code').addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault(); runCode(true);} });
