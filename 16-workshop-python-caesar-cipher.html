@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najm Code Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/workshop_style.css">
+<link rel="stylesheet" href="CSS/compiler_style.css">
+</head>
+<body>
+<div class="page">
+
+<!-- ثابت: الهيدر (الشعار + عنوان الدرس يتولد من LESSON) -->
+<header>
+    <img class="laptop" src="assets/header_right_logo.png" alt="صورة الهيدر اليمنى">
+  <div class="title"><h1 id="h1"></h1><h2 id="h2"></h2></div>
+  <div class="logo"><div class="najm">Najm</div><div class="ca">Code Academy</div>
+    <svg class="sw" viewBox="0 0 190 10"><path d="M2 6 Q60 12 188 2" stroke="#5b3fd0" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+</header>
+<div class="intro fade">
+  <svg class="bulb" viewBox="0 0 70 80"><g stroke="#f5b82e" stroke-width="3" stroke-linecap="round"><path d="M35 3v8M8 18l6 5M62 18l-6 5M2 40h8M60 40h8"/></g><circle cx="35" cy="38" r="20" fill="#ffd54a"/><rect x="26" y="56" width="18" height="12" rx="3" fill="#3a46c8"/></svg>
+  <p id="intro"></p>
+</div>
+
+<div class="prog fade" id="prog"></div>
+
+<section class="sec" id="stepCard">
+  <div class="pill"><div class="n" id="stepN">1</div><div class="t" id="stepT"></div></div>
+  <div class="txt" id="stepBody"></div>
+</section>
+
+<section class="sec" id="edCard">
+  <div class="pill"><div class="n ws-ic">&lt;/&gt;</div><div class="t">اكتب الكود وجرّبه</div></div>
+  <div class="pystat loading" id="pystat"></div>
+  <div class="ed">
+    <div class="bar"><i></i><i></i><i></i><span>main.py</span></div>
+    <textarea id="code" class="code-in" dir="ltr" rows="9" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="# اكتب الكود هنا" aria-label="محرر كود Python"></textarea>
+  </div>
+  <div class="ws-btns">
+    <button class="ws-btn run" id="run" type="button" disabled>▶ تشغيل</button>
+    <button class="ws-btn chk" id="check" type="button" disabled>✓ تحقق</button>
+    <button class="ws-btn ghost" id="hintBtn" type="button">💡 تلميح</button>
+    <button class="ws-btn ghost" id="reset" type="button">↺ إعادة</button>
+  </div>
+  <div class="hintbox" id="hint" hidden></div>
+  <div class="term"><div class="tl">Terminal</div><pre id="term"></pre></div>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div>
+  <div class="ws-next" id="nextBox" hidden></div>
+</section>
+
+<div class="ws-home"><a class="ws-btn ghost" href="index.html">العودة للصفحة الرئيسية</a></div>
+
+<div class="note fade" id="noteBox" style="display:none">
+  <svg class="sticky" viewBox="0 0 100 90"><path d="M8 14h84v70H8z" fill="#fde28a"/><rect x="34" y="4" width="32" height="16" rx="3" fill="#3a56c8"/><text x="50" y="52" text-anchor="middle" font-size="19" font-weight="800" fill="#2a2a5a" font-family="Cairo" transform="rotate(-8 50 52)">ملاحظة</text></svg>
+  <p id="note"></p>
+  <svg class="star" viewBox="0 0 120 110"><path d="M60 6l16 34 37 4-28 25 8 37-33-19-33 19 8-37L7 44l37-4z" fill="#ffc93a" stroke="#f5a01a" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="4" fill="#3a2a1a"/><circle cx="72" cy="50" r="4" fill="#3a2a1a"/><path d="M52 62q9 9 18 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+</div>
+
+<!-- ثابت: الفوتر -->
+<footer><img alt="Najm Code Academy" src="assets/footer_logo.png"></footer>
+</div>
+
+<script src="JS/najm-tools.js"></script>
+<script src="JS/najm-editor.js"></script>
+<script>
+/* ============================================================
+   ✏️ هنا تعدّل محتوى الورشة (الخطوات). كل خطوة فيها:
+   title: عنوان قصير | paragraphs: شرح | example: كود مثال (اختياري)
+   task: المطلوب | warn: تنبيه (اختياري) | hint: تلميح
+   والتحقق من كل خطوة موجود في دالة بايثون داخل HELPER.
+   ============================================================ */
+const WS = {
+  "title": "بناء شيفرة قيصر",
+  "subtitle": "ورشة عملية على النصوص والدوال والشروط في",
+  "highlight": "Python",
+  "intro": "في هذه الورشة ستبني شيفرة قيصر لتشفير الرسائل وفك تشفيرها. اكتب الكود بنفسك، ثم اضغط «تشغيل» لترى الناتج، و«تحقق» لتعرف هل خطوتك صحيحة.",
+  "note": "أنهيت ورشة شيفرة قيصر! طبّقت التقطيع، و maketrans و translate، والدوال والمعاملات، والتحقق من المدخلات.",
+  "steps": [
+    {
+      "title": "متغير الإزاحة",
+      "paragraphs": [
+        "ستنشئ برنامجًا يطبّق شيفرة قيصر (Caesar cipher)، وهي طريقة تشفير تزيح حروف الأبجدية لإخفاء الرسائل."
+      ],
+      "task": "أنشئ متغيرًا اسمه shift وأسند إليه القيمة 5.",
+      "hint": "shift = 5"
+    },
+    {
+      "title": "الأبجدية",
+      "paragraphs": [
+        "تحتاج الآن إلى حروف الأبجدية."
+      ],
+      "task": "أنشئ متغيرًا اسمه alphabet وأسند إليه النص abcdefghijklmnopqrstuvwxyz.",
+      "hint": "alphabet = '...'"
+    },
+    {
+      "title": "تقطيع النص",
+      "paragraphs": [
+        "تستبدل شيفرة قيصر كل حرف بحرف يبعد عنه عددًا ثابتًا من المواقع. مع إزاحة 5 يصبح a هو f و b هو g وهكذا. لذلك تحتاج إلى أبجدية تبدأ من موقع الإزاحة، ويمكنك استخراج جزء من النص بالتقطيع (Slicing)."
+      ],
+      "task": "أنشئ shifted_alphabet يساوي جزء alphabet الذي يبدأ من الفهرس shift، ثم اطبعه بـ print().",
+      "hint": "alphabet[shift:]",
+      "example": "fcc = 'freeCodeCamp'\nprint(fcc[8:]) # Camp"
+    },
+    {
+      "title": "إكمال الأبجدية",
+      "paragraphs": [
+        "الأبجدية المزاحة تبدأ من f، لكن الحروف a b c d e مفقودة ويجب إضافتها في النهاية بالعامل +. تذكر أن sentence[start:stop] ترجع الحروف من start (داخل) إلى stop (خارج)."
+      ],
+      "task": "عدّل إسناد shifted_alphabet: استخرج الجزء الأول المفقود من alphabet وادمجه بعد alphabet[shift:].",
+      "hint": "alphabet[shift:] + alphabet[:shift]"
+    },
+    {
+      "title": "حذف الطباعة",
+      "paragraphs": [
+        "أصبحت لديك الأبجدية المزاحة كاملة."
+      ],
+      "task": "احذف استدعاء print(shifted_alphabet).",
+      "hint": "امسح سطر print."
+    },
+    {
+      "title": "جدول الترجمة",
+      "paragraphs": [
+        "تأخذ str.maketrans() نصين متساويي الطول وترجع جدولًا يربط كل حرف في الأول بنظيره في الثاني، ويُخزَّن كل حرف برقم Unicode."
+      ],
+      "task": "أنشئ translation_table يربط حروف alphabet بحروف shifted_alphabet.",
+      "hint": "str.maketrans(alphabet, shifted_alphabet)",
+      "example": "table = str.maketrans('abc', 'ABC')\nprint(table) # {97: 65, 98: 66, 99: 67}"
+    },
+    {
+      "title": "الرسالة",
+      "paragraphs": [
+        "حان وقت تجهيز الرسالة المراد تشفيرها."
+      ],
+      "task": "أنشئ متغيرًا اسمه text وأسند إليه النص hello world.",
+      "hint": "text = 'hello world'"
+    },
+    {
+      "title": "الدالة translate",
+      "paragraphs": [
+        "تُستدعى translate() على نص وتأخذ جدول الترجمة، وترجع نسخة من النص بعد استبدال الحروف."
+      ],
+      "task": "استدعِ translate() على text مع translation_table وأسند الناتج إلى encrypted_text.",
+      "hint": "text.translate(translation_table)",
+      "example": "t = str.maketrans('lk', 'br')\nprint('leaks'.translate(t)) # bears"
+    },
+    {
+      "title": "عرض النتيجة",
+      "paragraphs": [
+        "لنرَ الرسالة المشفرة."
+      ],
+      "task": "اطبع encrypted_text.",
+      "hint": "print(encrypted_text)",
+      "expected": "mjqqt btwqi"
+    },
+    {
+      "title": "تحويل الكود إلى دالة",
+      "paragraphs": [
+        "لتشفير رسائل مختلفة اجعل الكود قابلًا لإعادة الاستخدام بوضعه داخل دالة."
+      ],
+      "task": "أنشئ دالة اسمها caesar وضع كل الكود الحالي داخلها بنفس مستوى الإزاحة.",
+      "hint": "def caesar(): ثم أزح كل الأسطر أربع مسافات.",
+      "example": "def spam():\n    print('Spam!')"
+    },
+    {
+      "title": "المعاملات",
+      "paragraphs": [
+        "يمكن أن يكون للدالة معاملات. الرسالة والإزاحة ما زالتا ثابتتين داخل دالتك."
+      ],
+      "task": "أعط caesar المعاملين text و shift، واحذف تعريف المتغيرين من جسمها.",
+      "hint": "def caesar(text, shift):",
+      "example": "def sum(num1, num2):\n    print(num1 + num2)"
+    },
+    {
+      "title": "اختبار الدالة",
+      "paragraphs": [
+        "اختبر الدالة الآن."
+      ],
+      "task": "استدعِ caesar بالنص freeCodeCamp والعدد 3 وأسند الاستدعاء إلى encrypted_text.",
+      "hint": "encrypted_text = caesar('freeCodeCamp', 3)",
+      "expected": "iuhhCrghCdps"
+    },
+    {
+      "title": "ماذا ترجع الدالة؟",
+      "paragraphs": [
+        "الدالة تطبع رسالة لكنها ترجع None افتراضيًا."
+      ],
+      "task": "لإثبات ذلك اطبع encrypted_text في آخر الكود.",
+      "hint": "print(encrypted_text)",
+      "expected": "iuhhCrghCdps\nNone"
+    },
+    {
+      "title": "استخدام return",
+      "paragraphs": [
+        "ترجع return قيمة من الدالة لتستخدمها في مكان آخر."
+      ],
+      "task": "احذف print(encrypted_text) من داخل الدالة، واحذف تعريف encrypted_text داخلها وأرجع text.translate(translation_table) مباشرة. أبقِ الطباعة في آخر الكود.",
+      "hint": "return text.translate(translation_table)",
+      "example": "def spam():\n    return 'Spam!'",
+      "expected": "iuhhCrghCdps"
+    },
+    {
+      "title": "الحروف الكبيرة",
+      "paragraphs": [
+        "الحروف الكبيرة لم تتغير لأن جدول الترجمة لا يحتويها."
+      ],
+      "task": "ادمج مع كل وسيط في str.maketrans() نسخته الكبيرة باستخدام upper().",
+      "hint": "str.maketrans(alphabet + alphabet.upper(), shifted_alphabet + shifted_alphabet.upper())",
+      "example": "greet = 'Hello'\nprint(greet.upper()) # HELLO",
+      "expected": "iuhhFrghFdps"
+    },
+    {
+      "title": "إضافة التحقق",
+      "paragraphs": [
+        "حان وقت التحقق من المدخلات بجملة if."
+      ],
+      "task": "في بداية جسم الدالة أنشئ if شرطها True مؤقتًا، وأرجع داخلها النص Shift must be an integer value.",
+      "hint": "if True: ثم return 'Shift must be an integer value.'"
+    },
+    {
+      "title": "isinstance",
+      "paragraphs": [
+        "الدالة isinstance() تتحقق من نوع القيمة."
+      ],
+      "task": "استبدل الشرط باستدعاء isinstance() مع shift ثم int.",
+      "hint": "isinstance(shift, int)"
+    },
+    {
+      "title": "العامل not",
+      "paragraphs": [
+        "يعكس not القيمة المنطقية."
+      ],
+      "task": "استخدم not لتصحيح الشرط حتى تظهر الرسالة عندما لا يكون shift عددًا صحيحًا.",
+      "hint": "if not isinstance(shift, int):",
+      "example": "print(not True) # False\nprint(not False) # True"
+    },
+    {
+      "title": "القيم المنطقية",
+      "paragraphs": [
+        "تعامل Python القيم المنطقية كنوع من الأعداد الصحيحة: True تعمل مثل 1 و False مثل 0، لذلك تقبلها دالتك حاليًا."
+      ],
+      "task": "استخدم or لإضافة شرط ثانٍ: isinstance(shift, bool).",
+      "hint": "if not isinstance(shift, int) or isinstance(shift, bool):",
+      "example": "print(isinstance(True, int)) # True"
+    },
+    {
+      "title": "رفض الصفر والسالب",
+      "paragraphs": [
+        "لا يجب قبول إزاحة سالبة أو صفر."
+      ],
+      "task": "بعد if الأولى أنشئ if أخرى تتحقق هل shift أقل من 1 وترجع Shift must be a positive integer.",
+      "hint": "if shift < 1:"
+    },
+    {
+      "title": "الحد الأقصى",
+      "paragraphs": [
+        "يجب ألا تتجاوز الإزاحة 25 (آخر فهرس في alphabet)."
+      ],
+      "task": "أضف للشرط الثاني التحقق من أن shift أكبر من 25 باستخدام or، وغيّر الرسالة إلى Shift must be an integer between 1 and 25.",
+      "hint": "if shift < 1 or shift > 25:"
+    },
+    {
+      "title": "قيمة افتراضية",
+      "paragraphs": [
+        "يمكن تحديد قيمة افتراضية للمعامل فتُستدعى الدالة بوسائط أقل."
+      ],
+      "task": "أضف معاملًا ثالثًا اسمه encrypt قيمته الافتراضية True.",
+      "hint": "def caesar(text, shift, encrypt=True):",
+      "example": "def greet(name='Polly'):\n    return 'Hello ' + name"
+    },
+    {
+      "title": "فك التشفير",
+      "paragraphs": [
+        "سيحدد encrypt هل تشفّر الدالة أم تفك التشفير."
+      ],
+      "task": "أنشئ if (بعد جمل التحقق) تفحص أن encrypt ليست صحيحة، واجعل داخلها shift يساوي - shift لتكون الإزاحة في الاتجاه المعاكس.",
+      "hint": "if not encrypt: ثم shift = - shift"
+    },
+    {
+      "title": "دالتان بأسماء واضحة",
+      "paragraphs": [
+        "أعط كل عملية اسمًا يصفها."
+      ],
+      "task": "عرّف الدالتين encrypt و decrypt بالمعاملين text و shift. أرجع من كلتيهما استدعاء caesar مع text و shift، ومرر False كوسيط ثالث في decrypt.",
+      "hint": "return caesar(text, shift, False)"
+    },
+    {
+      "title": "اختبار encrypt",
+      "paragraphs": [
+        "اختبر دالة التشفير."
+      ],
+      "task": "استبدل استدعاء caesar بالأسفل باستدعاء encrypt بنفس الوسائط.",
+      "hint": "encrypted_text = encrypt('freeCodeCamp', 3)",
+      "expected": "iuhhFrghFdps"
+    },
+    {
+      "title": "اختبار decrypt",
+      "paragraphs": [
+        "اختبر الآن فك التشفير."
+      ],
+      "task": "غيّر قيمة encrypted_text إلى النص Pbhentr vf sbhaq va hayvxryl cynprf. ثم أنشئ decrypted_text باستدعاء decrypt مع encrypted_text والإزاحة 13، واطبع decrypted_text.",
+      "hint": "decrypted_text = decrypt(encrypted_text, 13) ثم print",
+      "expected": "Courage is found in unlikely places."
+    }
+  ]
+};
+/* ================== نهاية منطقة التعديل ================== */
+/* هل يُحفظ تقدّم الطالب عند تحديث الصفحة؟
+   false = عند التحديث (Refresh) تبدأ الورشة من الخطوة الأولى من جديد
+   true  = يكمل الطالب من الخطوة التي توقف عندها */
+const SAVE_PROGRESS = true;
+/* ================== نهاية منطقة التعديل ================== */
+
+const HELPER = "import ast, io, json, contextlib\nA='abcdefghijklmnopqrstuvwxyz'\nINT='Shift must be an integer value.'\nPOS='Shift must be a positive integer.'\nRNG='Shift must be an integer between 1 and 25.'\nSEC='Pbhentr vf sbhaq va hayvxryl cynprf.'\ndef cz(s,n,up=True):\n    a=A[n:]+A[:n]\n    x,y=A,a\n    if up: x,y=A+A.upper(),a+a.upper()\n    return s.translate(str.maketrans(x,y))\ndef call(f,*a):\n    b=io.StringIO()\n    with contextlib.redirect_stdout(b):\n        r=f(*a)\n    return r,b.getvalue().splitlines()\ndef verify(i,ns,t,out):\n    top=[ast.unparse(x) for x in t.body]\n    if i<10:\n        assert ns.get('shift')==5 and type(ns['shift']) is int, \"أنشئ shift بالقيمة 5.\"\n        if i>=2: assert ns.get('alphabet')==A, \"أنشئ alphabet بالأحرف من a إلى z.\"\n        if i==3: assert ns.get('shifted_alphabet')==A[5:] and A[5:] in out and 'alphabet[shift:]' in ast.unparse(t), \"استخدم alphabet[shift:] ثم اطبع shifted_alphabet.\"\n        if i>=4: assert ns.get('shifted_alphabet')==A[5:]+A[:5] and 'alphabet[:shift]' in ast.unparse(t), \"الصيغة: alphabet[shift:] + alphabet[:shift]\"\n        if i==4: assert ns['shifted_alphabet'] in out, \"أبقِ على print(shifted_alphabet) في هذه الخطوة.\"\n        if i>=5: assert 'print(shifted_alphabet)' not in top, \"احذف print(shifted_alphabet).\"\n        if i>=6: assert ns.get('translation_table')==str.maketrans(A,A[5:]+A[:5]), \"translation_table = str.maketrans(alphabet, shifted_alphabet)\"\n        if i>=7: assert ns.get('text')=='hello world', \"أنشئ text بالنص hello world.\"\n        if i>=8: assert ns.get('encrypted_text')==cz('hello world',5) and 'text.translate(translation_table)' in ast.unparse(t), \"encrypted_text = text.translate(translation_table)\"\n        if i>=9: assert cz('hello world',5) in out, \"اطبع encrypted_text.\"\n        return\n    f=next((x for x in t.body if isinstance(x,ast.FunctionDef) and x.name=='caesar'),None)\n    assert f, \"عرّف دالة اسمها caesar.\"\n    c=ns['caesar']\n    params=[a.arg for a in f.args.args]\n    stored={n.id for n in ast.walk(f) if isinstance(n,ast.Name) and isinstance(n.ctx,ast.Store)}\n    if i==10:\n        assert params==[] and len(t.body)==1 and call(c)[1]==[cz('hello world',5)], \"ضع كل الكود داخل caesar بنفس الإزاحة دون استدعائها.\"\n        return\n    assert params==(['text','shift','encrypt'] if i>=22 else ['text','shift']), \"راجع معاملات الدالة caesar وترتيبها.\"\n    assert 'text' not in stored and (i>=23 or 'shift' not in stored), \"احذف تعريف text و shift من جسم الدالة.\"\n    enc='encrypted_text = caesar(\\'freeCodeCamp\\', 3)'\n    if i==11: assert call(c,'abc',3)[1]==['def'], \"يجب أن تطبع الدالة النص المشفّر حسب text و shift.\"\n    if 12<=i<=24: assert enc in top, \"encrypted_text = caesar('freeCodeCamp', 3)\"\n    if i==13: assert top[-1]=='print(encrypted_text)' and 'None' in out, \"اطبع encrypted_text في آخر الكود.\"\n    if i>=14:\n        assert 'encrypted_text' not in stored and (i in (16,17) or call(c,'abc',3)==('def',[])), \"احذف print و encrypted_text من الدالة وأرجع text.translate(translation_table) مباشرة.\"\n    if 14<=i<=25: assert 'print(encrypted_text)' in top, \"أبقِ print(encrypted_text) في آخر الكود.\"\n    if i==14: assert cz('freeCodeCamp',3,False) in out, \"الناتج غير متوقع.\"\n    if i==15 or i>=19: assert call(c,'Hello World',3)[0]=='Khoor Zruog', \"أضف .upper() لكل وسيط في str.maketrans، وتأكد أن النص الصحيح يُشفّر.\"\n    ifs=[x for x in f.body if isinstance(x,ast.If)]\n    tests=[ast.unparse(x.test) for x in ifs]\n    if i>=16: assert ifs and f.body[0] is ifs[0] and call(c,'abc','x' if i>=18 else 3)[0]==(INT if i!=17 else call(c,'abc',3)[0]), \"ضع جملة if في أول الدالة وأرجع رسالة العدد الصحيح.\"\n    if i==16: assert tests[0]=='True', \"استخدم True كشرط حاليًا.\"\n    if i==17: assert tests[0]=='isinstance(shift, int)' and call(c,'abc',3)[0]==INT, \"الشرط: isinstance(shift, int)\"\n    if i>=18: assert 'not isinstance(shift, int)' in tests[0] and call(c,'abc',3)[0]=='def', \"استخدم not isinstance(shift, int).\"\n    if i>=19: assert call(c,'abc',True)[0]==INT and call(c,'abc',False)[0]==INT, \"أضف: or isinstance(shift, bool)\"\n    if i==20: assert call(c,'abc',0)[0]==POS and call(c,'abc',-2)[0]==POS and call(c,'abc',1)[0]=='bcd', \"أضف if ثانية تتحقق من shift < 1 وترجع الرسالة بنفس النص.\"\n    if i>=21: assert all(call(c,'abc',n)[0]==RNG for n in (0,-2,26)) and call(c,'abc',25)[0]=='zab', \"الشرط: shift < 1 or shift > 25 مع الرسالة الجديدة.\"\n    if i>=22: assert f.args.defaults and ast.unparse(f.args.defaults[-1])=='True', \"أعط encrypt القيمة الافتراضية True.\"\n    if i>=23: assert call(c,'def',3,False)[0]=='abc', \"بعد التحقق: if not encrypt: ثم shift = - shift\"\n    if i>=24:\n        for n in ('encrypt','decrypt'):\n            g=next((x for x in t.body if isinstance(x,ast.FunctionDef) and x.name==n),None)\n            assert g and [a.arg for a in g.args.args]==['text','shift'], \"عرّف %s(text, shift).\" % n\n        assert call(ns['encrypt'],'abc',3)[0]=='def' and call(ns['decrypt'],'def',3)[0]=='abc', \"أرجع استدعاء caesar، ومرر False في decrypt.\"\n    if i==25: assert \"encrypted_text = encrypt('freeCodeCamp', 3)\" in top and cz('freeCodeCamp',3) in out, \"استبدل استدعاء caesar باستدعاء encrypt.\"\n    if i==26:\n        assert ns.get('encrypted_text')==SEC, \"أسند النص المشفّر المطلوب إلى encrypted_text.\"\n        assert 'decrypted_text = decrypt(encrypted_text, 13)' in top and cz(SEC,13) in out, \"decrypted_text = decrypt(encrypted_text, 13) ثم اطبعه.\"\n\nMSGS=['أنشأت shift.', 'الأبجدية جاهزة.', 'ظهرت الأبجدية من الحرف f.', 'اكتملت الأبجدية المزاحة.', 'تم الحذف.', 'جدول الترجمة جاهز.', 'الرسالة جاهزة.', 'تم التشفير.', 'ظهرت الرسالة مشفّرة.', 'أصبح الكود داخل دالة.', 'الدالة تقبل أي رسالة وإزاحة.', 'استدعيت الدالة.', 'لاحظ None.', 'الدالة ترجع النص المشفّر.', 'تُشفّر الحروف الكبيرة أيضًا.', 'أضفت جملة if.', 'الشرط يفحص النوع.', 'الشرط صحيح الآن.', 'تُرفض القيم المنطقية.', 'تُرفض القيم الأقل من 1.', 'المدى أصبح من 1 إلى 25.', 'أضفت المعامل encrypt.', 'الدالة تفك التشفير الآن.', 'أصبح لديك encrypt و decrypt.', 'نفس الناتج.', 'مبروك! اكتملت شيفرة قيصر.']\n\ndef run_and_check(code, step, check):\n    res = {'ok': False, 'checked': bool(check), 'out': '', 'kind': '', 'err': '', 'line': None, 'msg': ''}\n    ns = {'__name__': '__main__'}\n    buf = io.StringIO()\n    try:\n        tree = ast.parse(code, '<main.py>')\n        compiled = compile(tree, '<main.py>', 'exec')\n        with contextlib.redirect_stdout(buf):\n            exec(compiled, ns)\n    except BaseException as e:\n        res['kind'] = type(e).__name__\n        res['err'] = getattr(e, 'msg', None) or str(e)\n        ln = getattr(e, 'lineno', None)\n        if ln is None:\n            tb = e.__traceback__\n            while tb is not None:\n                if tb.tb_frame.f_code.co_filename == '<main.py>':\n                    ln = tb.tb_lineno\n                tb = tb.tb_next\n        res['line'] = ln\n        res['out'] = buf.getvalue()\n        return json.dumps(res)\n    res['out'] = buf.getvalue()\n    if check:\n        try:\n            verify(int(step), ns, tree, res['out'].splitlines())\n            res['ok'], res['msg'] = True, MSGS[int(step)-1]\n        except AssertionError as e:\n            res['msg'] = str(e)\n        except Exception:\n            res['msg'] = 'تعذّر التحقق. راجع كود الدوال.'\n    return json.dumps(res)\n";
+const PY_BASE = 'https://cdn.jsdelivr.net/pyodide/v0.25.1/full/';
+const KEY = 'najm-ws-caesar-cipher-v1';
+const N = WS.steps.length;
+const $ = id => document.getElementById(id);
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const bi=t=>esc(t.replace(/\[[0-9A-Za-z_:\-]*\]|-\d+(?:\.\d+)?|[({<]?[A-Za-z][A-Za-z0-9_'\-=+*\/]*(?:\[[0-9A-Za-z_:\-]*\])?(?:\([A-Za-z0-9_'\-=+*\/ ,.()]*\))?(?:[ .,]+[A-Za-z0-9_'\-=+*\/<>][A-Za-z0-9_'\-=+*\/(){}<>]*)*[)}>]?/g,m=>'\u0001'+m+'\u0002')).replace(/\u0001/g,'<bdi>').replace(/\u0002/g,'</bdi>');
+const hlCode=s=>esc(s).replace(/(&quot;|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/g,m=>m==='&quot;'?m:`<span class="st">${m}</span>`)
+  .replace(/(^|[\s=(])(-?\d+(\.\d+)?)(?![^<]*>)/g,'$1<span class="num">$2</span>').replace(/ = /,' <span class="eq">=</span> ');
+const hlLine=line=>{const i=line.indexOf(' # ');return i<0?hlCode(line):hlCode(line.slice(0,i))+' <span class="cm">'+esc(line.slice(i+1))+'</span>'};
+const hlBlock=code=>code.split('\n').map(hlLine).join('\n');
+
+document.title = WS.title + ' | Najm Code Academy';
+$('h1').innerHTML = bi(WS.title);
+$('h2').innerHTML = bi(WS.subtitle) + ` <span>${bi(WS.highlight)}</span>`;
+$('intro').innerHTML = bi(WS.intro);
+$('note').innerHTML = bi(WS.note);
+document.querySelectorAll('.fade').forEach(el=>el.classList.add('show'));
+
+/* ---------- الحالة (تُحفظ في المتصفح ليكمل الطالب من حيث توقف) ---------- */
+let st = {cur:0, done:[], codes:[]};
+if(SAVE_PROGRESS){
+  try{
+    const o = JSON.parse(localStorage.getItem(KEY)||'null');
+    if(o && Number.isInteger(o.cur) && Array.isArray(o.done) && Array.isArray(o.codes)) st = o;
+  }catch(e){}
+}else{
+  try{ localStorage.removeItem(KEY); }catch(e){}
+}
+const maxStep = () => { let i=0; while(i<N && st.done[i]) i++; return Math.min(i, N-1); };
+if(!(st.cur>=0 && st.cur<N) || st.cur>maxStep()) st.cur = maxStep();
+const save = () => { if(!SAVE_PROGRESS) return; try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+
+/* ---------- محرك بايثون (Pyodide) داخل Web Worker ---------- */
+const workerSrc = `importScripts('${PY_BASE}pyodide.js');
+let py=null;
+const boot=(async()=>{try{py=await loadPyodide({indexURL:'${PY_BASE}'});py.runPython(${JSON.stringify(HELPER)});postMessage({type:'ready'});}catch(err){postMessage({type:'fatal',msg:String(err)});}})();
+onmessage=async e=>{await boot;const d=e.data;if(!py){postMessage({type:'fatal'});return;}
+try{py.globals.set('student_code',d.code);const r=py.runPython('run_and_check(student_code,'+d.step+','+(d.check?'True':'False')+')');postMessage({type:'result',id:d.id,res:JSON.parse(r)});}
+catch(err){postMessage({type:'result',id:d.id,res:{ok:false,checked:!!d.check,out:'',kind:'InternalError',err:String(err),line:null,msg:''}});}};`;
+let worker=null, ready=false, seq=0; const pending=new Map();
+const TIMEOUT=12000;
+
+function setStatus(kind){
+  const el=$('pystat'); el.className='pystat '+kind;
+  el.innerHTML = kind==='loading' ? '<span class="spin"></span> جاري تجهيز Python… قد يستغرق ذلك بعض الوقت في أول مرة.'
+    : kind==='ready' ? '✓ Python جاهزة، اكتب الكود وجرّبه.'
+    : 'تعذّر تحميل Python. تأكد من اتصالك بالإنترنت ثم أعد تحميل الصفحة.';
+  const dis = kind!=='ready';
+  $('run').disabled=dis; $('check').disabled=dis;
+}
+function startWorker(){
+  ready=false; setStatus('loading');
+  try{
+    worker=new Worker(URL.createObjectURL(new Blob([workerSrc],{type:'text/javascript'})));
+  }catch(e){ setStatus('fail'); return; }
+  worker.onmessage=e=>{
+    const d=e.data;
+    if(d.type==='ready'){ready=true;setStatus('ready');}
+    else if(d.type==='fatal'){setStatus('fail');}
+    else if(d.type==='result'){const p=pending.get(d.id); if(p){pending.delete(d.id);clearTimeout(p.t);p.resolve(d.res);}}
+  };
+  worker.onerror=()=>{ if(!ready) setStatus('fail'); };
+}
+function execPy(code, step, check){
+  return new Promise(resolve=>{
+    const id=++seq;
+    const t=setTimeout(()=>{pending.delete(id);try{worker.terminate()}catch(e){} startWorker(); resolve({timeout:true});},TIMEOUT);
+    pending.set(id,{resolve,t});
+    worker.postMessage({id,code,step,check});
+  });
+}
+
+/* ---------- واجهة الخطوة ---------- */
+const norm = c => c.replace(/\r/g,'').replace(/[\u201C\u201D\u201E\u201F]/g,'"').replace(/[\u2018\u2019\u201A\u201B]/g,"'").replace(/\u00A0/g,' ').replace(/\u060C/g,',');
+const ERR_AR = {
+  IndentationError: 'هناك خطأ في المسافات البادئة. أزح جسم الدالة أو كتلة if، ولا تضع مسافات زائدة قبل الأسطر الأخرى.',
+  SyntaxError: 'هناك خطأ في كتابة الكود. راجع علامات الاقتباس والأقواس والنقطتين :',
+  NameError: 'Python لا تعرف هذا الاسم. تأكد من كتابة الاسم بدقة ومن تعريفه قبل استخدامه.',
+  TypeError: 'هناك خطأ في نوع القيم أو في وسائط الدالة. راجع الكود.'
+};
+
+function renderProg(){
+  $('prog').classList.toggle('many',N>12);
+  const m=maxStep();
+  $('prog').innerHTML = WS.steps.map((s,i)=>`<button type="button" data-i="${i}" class="${i===st.cur?'cur':''} ${st.done[i]?'done':''}" ${i>m?'disabled':''} aria-label="الخطوة ${i+1}">${st.done[i]&&i!==st.cur?'✓':i+1}</button>`).join('');
+  $('prog').querySelectorAll('button').forEach(b=>b.onclick=()=>goTo(+b.dataset.i));
+}
+function renderNext(){
+  const box=$('nextBox');
+  const allDone = st.done.slice(0,N).filter(Boolean).length===N;
+  let html='';
+  if(st.cur>0) html+='<button class="ws-btn ghost" id="prev" type="button">→ الخطوة السابقة</button>';
+  if(st.done[st.cur] && st.cur<N-1) html+='<button class="ws-btn go" id="next" type="button">الخطوة التالية ←</button>';
+  else if(st.done[st.cur] && st.cur===N-1) html+='<a class="ws-btn go" href="index.html">العودة للصفحة الرئيسية</a>';
+  box.innerHTML=html; box.hidden=!html;
+  if($('prev')) $('prev').onclick=()=>goTo(st.cur-1);
+  if($('next')) $('next').onclick=()=>goTo(st.cur+1);
+  $('noteBox').style.display = allDone ? '' : 'none';
+}
+function renderStep(){
+  const s=WS.steps[st.cur];
+  $('stepN').textContent=st.cur+1; $('stepT').innerHTML=bi(s.title);
+  $('stepBody').innerHTML =
+    s.paragraphs.map(p=>typeof p==='string'?`<p>${bi(p)}</p>`:`<pre class="ws-ex">${hlBlock(p.code)}</pre>`).join('') +
+    (s.example?`<pre class="ws-ex">${hlBlock(s.example)}</pre>`:'') +
+    `<div class="ws-task">🎯 ${bi(s.task)}</div>` +
+    (s.expected?`<div class="ws-lab">الناتج المطلوب في الـ Terminal:</div><pre class="ws-ex ws-exp">${esc(s.expected)}</pre>`:'') +
+    (s.warn?`<div class="ws-warn">⚠️ ${bi(s.warn)}</div>`:'');
+  const code = st.codes[st.cur]!==undefined ? st.codes[st.cur] : (st.cur>0 ? (st.codes[st.cur-1]||'') : '');
+  $('code').value = code;
+  $('hint').hidden=true; $('hint').innerHTML='';
+  $('term').textContent=''; $('term').className='';
+  const fb=$('fb');
+  if(st.done[st.cur]){ fb.className='fb ok'; fb.textContent='✓ أكملت هذه الخطوة بنجاح. يمكنك الانتقال إلى الخطوة التالية.'; }
+  else { fb.className='fb'; fb.textContent=''; }
+  renderProg(); renderNext();
+}
+function goTo(i){
+  st.codes[st.cur]=$('code').value;
+  if(st.codes[i]===undefined) st.codes[i]=st.codes[i-1]||'';
+  st.cur=i; save(); renderStep();
+  $('stepCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+async function runCode(check){
+  if(!ready) return;
+  const code=norm($('code').value);
+  st.codes[st.cur]=$('code').value; save();
+  ['run','check'].forEach(id=>$(id).disabled=true);
+  $('term').className=''; $('term').textContent='… جاري التشغيل';
+  const r=await execPy(code, st.cur+1, check);
+  if(ready) ['run','check'].forEach(id=>$(id).disabled=false);
+  const fb=$('fb');
+  if(r.timeout){
+    $('term').textContent=''; fb.className='fb no';
+    fb.textContent='استغرق الكود وقتًا طويلًا فتم إيقافه. راجع الكود وحاول مرة أخرى.'; return;
+  }
+  let out=r.out||'';
+  if(r.kind){
+    const where=r.line?`  File "main.py", line ${r.line}\n`:'';
+    out+=(out&&!out.endsWith('\n')?'\n':'')+'Traceback (most recent call last):\n'+where+`${r.kind}: ${r.err}`;
+    $('term').className='err';
+    fb.className='fb no'; fb.textContent=ERR_AR[r.kind]||'ظهر خطأ أثناء تشغيل الكود. راجع الرسالة في الـ Terminal.';
+  } else {
+    $('term').className='';
+    if(check){
+      if(r.ok){ st.done[st.cur]=true; save(); fb.className='fb ok'; fb.textContent='✓ '+r.msg; renderProg(); renderNext(); }
+      else { fb.className='fb no'; fb.textContent=r.msg; }
+    } else { fb.className='fb'; fb.textContent=''; }
+  }
+  $('term').textContent = out || (r.kind?'':'(لا يوجد ناتج مطبوع)');
+}
+
+$('run').onclick=()=>runCode(false);
+$('check').onclick=()=>runCode(true);
+$('reset').onclick=()=>{
+  const prev = st.cur>0 ? (st.codes[st.cur-1]||'') : '';
+  if(!confirm('هل تريد إرجاع الكود إلى بداية هذه الخطوة؟')) return;
+  $('code').value=prev; st.codes[st.cur]=prev; save();
+  $('term').textContent=''; $('fb').className='fb'; $('fb').textContent='';
+};
+$('hintBtn').onclick=()=>{
+  const h=$('hint');
+  if(!h.hidden){ h.hidden=true; return; }
+  h.hidden=false;
+  h.innerHTML=`<div>💡 ${bi(WS.steps[st.cur].hint)}</div>`;
+};
+$('code').addEventListener('input',()=>{st.codes[st.cur]=$('code').value; save();});
+$('code').addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault(); runCode(true);} });
+
+renderStep();
+startWorker();
+</script>
+</body>
+</html>

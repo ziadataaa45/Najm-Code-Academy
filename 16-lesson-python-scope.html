@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najm Code Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/workshop_style.css">
+</head>
+<body>
+<div class="page">
+
+<!-- ثابت: الهيدر (الشعار + عنوان الدرس يتولد من LESSON) -->
+<header>
+    <img class="laptop" src="assets/header_right_logo.png" alt="صورة الهيدر اليمنى">
+  <div class="title"><h1 id="h1"></h1><h2 id="h2"></h2></div>
+  <div class="logo"><div class="najm">Najm</div><div class="ca">Code Academy</div>
+    <svg class="sw" viewBox="0 0 190 10"><path d="M2 6 Q60 12 188 2" stroke="#5b3fd0" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+</header>
+<div class="intro fade">
+  <svg class="bulb" viewBox="0 0 70 80"><g stroke="#f5b82e" stroke-width="3" stroke-linecap="round"><path d="M35 3v8M8 18l6 5M62 18l-6 5M2 40h8M60 40h8"/></g><circle cx="35" cy="38" r="20" fill="#ffd54a"/><rect x="26" y="56" width="18" height="12" rx="3" fill="#3a46c8"/></svg>
+  <p id="intro"></p>
+</div>
+
+<main id="sections"></main>
+
+<div class="note fade">
+  <svg class="sticky" viewBox="0 0 100 90"><path d="M8 14h84v70H8z" fill="#fde28a"/><rect x="34" y="4" width="32" height="16" rx="3" fill="#3a56c8"/><text x="50" y="52" text-anchor="middle" font-size="19" font-weight="800" fill="#2a2a5a" font-family="Cairo" transform="rotate(-8 50 52)">ملاحظة</text></svg>
+  <p id="note"></p>
+  <svg class="star" viewBox="0 0 120 110"><path d="M60 6l16 34 37 4-28 25 8 37-33-19-33 19 8-37L7 44l37-4z" fill="#ffc93a" stroke="#f5a01a" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="4" fill="#3a2a1a"/><circle cx="72" cy="50" r="4" fill="#3a2a1a"/><path d="M52 62q9 9 18 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+</div>
+
+<!-- ثابت: الفوتر -->
+<footer><img alt="Najm Code Academy" src="assets/footer_logo.png"></footer>
+</div>
+<script>
+/* ============================================================
+   ✏️ هنا بس تعدّل محتوى الدرس. باقي الملف ما تلمسه.
+   أنواع الأقسام (type):
+     "text"  : عنوان + فقرات (+ رسمة الصندوق لو art:"box")
+     "code"  : شرح + معادلة + نقاط + صندوق كود تفاعلي
+     "cards" : مقدمة + بطاقات ملونة تفاعلية
+   ============================================================ */
+const LESSON = {
+  "title": "النطاق (Scope)",
+  "subtitle": "كيف يعمل النطاق في",
+  "highlight": "Python",
+  "intro": "يحدد النطاق (Scope) الأماكن التي يمكنك فيها استخدام المتغير داخل الكود. توجد في Python قواعد نطاق أخرى، لكننا سنركز الآن على النطاق المحلي والنطاق العام.",
+  "sections": [
+    {
+      "type": "text",
+      "title": "المحلي والعام",
+      "art": "<svg class=\"art\" viewBox=\"0 0 300 250\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"284\" height=\"206\" rx=\"16\" fill=\"none\" stroke=\"#7a5ae0\" stroke-width=\"4\"/><g class=\"b\"><rect x=\"60\" y=\"26\" width=\"180\" height=\"48\" rx=\"12\" fill=\"#7a5ae0\"/><text x=\"150.0\" y=\"56.0\" text-anchor=\"middle\" font-size=\"16\" fill=\"#fff\" font-family=\"Fira Code, monospace\">tax_rate</text></g><rect x=\"30\" y=\"92\" width=\"240\" height=\"106\" rx=\"14\" fill=\"none\" stroke=\"#16a05a\" stroke-width=\"4\" stroke-dasharray=\"9 6\"/><g class=\"b\"><rect x=\"48\" y=\"118\" width=\"94\" height=\"48\" rx=\"12\" fill=\"#16a05a\"/><text x=\"95.0\" y=\"148.0\" text-anchor=\"middle\" font-size=\"16\" fill=\"#fff\" font-family=\"Fira Code, monospace\">price</text></g><g class=\"b\"><rect x=\"158\" y=\"118\" width=\"94\" height=\"48\" rx=\"12\" fill=\"#16a05a\"/><text x=\"205.0\" y=\"148.0\" text-anchor=\"middle\" font-size=\"16\" fill=\"#fff\" font-family=\"Fira Code, monospace\">tax</text></g><text x=\"150\" y=\"238\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" font-family=\"Cairo\" style=\"fill:var(--ink)\">البنفسجي: عام، الأخضر: محلي</text></svg>",
+      "paragraphs": [
+        "المتغير المنشأ خارج الدوال له نطاق عام (Global)، ويمكنك استخدامه داخل الدوال وخارجها.",
+        "المتغير المنشأ داخل دالة له نطاق محلي (Local)، ولا يمكنك استخدامه إلا داخلها. ومعاملات الدالة متغيرات محلية أيضًا."
+      ]
+    },
+    {
+      "type": "code",
+      "title": "مثال على النطاقين",
+      "intro": "في هذا الكود tax_rate عام، أما price و tax فمحليان. اضغط على كل سطر:",
+      "lines": [
+        {
+          "code": "tax_rate = 0.1",
+          "out": "متغير عام"
+        },
+        {
+          "code": "def calculate_tax(price):",
+          "out": "price معامل محلي"
+        },
+        {
+          "code": "    tax = price * tax_rate",
+          "out": "tax محلي، والدالة تقرأ tax_rate العام"
+        },
+        {
+          "code": "    return tax",
+          "out": "ترجع قيمة الضريبة"
+        },
+        {
+          "code": "print(calculate_tax(50))",
+          "out": "5.0"
+        },
+        {
+          "code": "print(tax_rate)",
+          "out": "0.1"
+        },
+        {
+          "code": "print(tax)",
+          "out": "NameError: name 'tax' is not defined"
+        }
+      ],
+      "wide": true,
+      "bullets": [
+        "المتغيرات المحلية متاحة أثناء تشغيل الدالة، وليس خارجها."
+      ]
+    },
+    {
+      "type": "text",
+      "title": "تمرير الوسائط بالإسناد",
+      "art": "<svg class=\"art\" viewBox=\"0 0 300 250\" xmlns=\"http://www.w3.org/2000/svg\"><g class=\"b\"><rect x=\"10\" y=\"30\" width=\"120\" height=\"46\" rx=\"12\" fill=\"#7a5ae0\"/><text x=\"70.0\" y=\"59.0\" text-anchor=\"middle\" font-size=\"16\" fill=\"#fff\" font-family=\"Fira Code, monospace\">original</text></g><g class=\"b\"><rect x=\"10\" y=\"150\" width=\"120\" height=\"46\" rx=\"12\" fill=\"#16a05a\"/><text x=\"70.0\" y=\"179.0\" text-anchor=\"middle\" font-size=\"16\" fill=\"#fff\" font-family=\"Fira Code, monospace\">number</text></g><path d=\"M134 55L204 108M134 172L204 122\" stroke=\"#f5a01a\" stroke-width=\"4\" stroke-linecap=\"round\"/><g class=\"b\"><rect x=\"208\" y=\"88\" width=\"80\" height=\"56\" rx=\"12\" fill=\"#f5a01a\"/><text x=\"248.0\" y=\"122.0\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1b2250\" font-family=\"Fira Code, monospace\">10</text></g><text x=\"150\" y=\"232\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" font-family=\"Cairo\" style=\"fill:var(--ink)\">اسمان لكائن واحد عند الاستدعاء</text></svg>",
+      "paragraphs": [
+        "تمرر Python الوسائط بالإسناد (Pass by assignment): عند استدعاء الدالة يصبح كل معامل اسمًا محليًا يشير في البداية إلى الكائن الذي مررته.",
+        "ولا تنسخ Python هذا الكائن تلقائيًا."
+      ]
+    },
+    {
+      "type": "code",
+      "title": "إعادة إسناد المعامل",
+      "intro": "إعادة الإسناد تجعل الاسم المحلي يشير إلى كائن آخر، ولا تغير المتغير الذي مررته. اضغط على كل سطر:",
+      "lines": [
+        {
+          "code": "def double_number(number):",
+          "out": "number اسم محلي"
+        },
+        {
+          "code": "    number = number * 2",
+          "out": "number يشير الآن إلى 20"
+        },
+        {
+          "code": "    print(number)",
+          "out": "20"
+        },
+        {
+          "code": "original = 10",
+          "out": "original يشير إلى 10"
+        },
+        {
+          "code": "double_number(original)",
+          "out": "20"
+        },
+        {
+          "code": "print(original)",
+          "out": "10"
+        }
+      ],
+      "bullets": [
+        "عند الاستدعاء يشير number و original إلى العدد 10 نفسه.",
+        "بعد إعادة الإسناد يبقى original مشيرًا إلى 10."
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "ملخص: النطاق",
+      "intro": "اضغط على كل بطاقة لترى مثالًا:",
+      "cards": [
+        {
+          "color": "violet",
+          "name": "Global",
+          "label": "عام",
+          "examples": [
+            "tax_rate = 0.1"
+          ],
+          "desc": "ينشأ خارج الدوال، ويمكن استخدامه داخلها وخارجها.",
+          "badge": "G",
+          "demo": "tax_rate = 0.1; print(tax_rate)  # 0.1"
+        },
+        {
+          "color": "green",
+          "name": "Local",
+          "label": "محلي",
+          "examples": [
+            "tax"
+          ],
+          "desc": "ينشأ داخل الدالة، ولا يستخدم إلا داخلها.",
+          "badge": "L",
+          "demo": "def f(): tax = 5; print(tax)"
+        },
+        {
+          "color": "sky",
+          "name": "Parameter",
+          "label": "معامل",
+          "examples": [
+            "price"
+          ],
+          "desc": "متغير محلي يستقبل الكائن الممرر للدالة.",
+          "badge": "( )",
+          "demo": "def calculate_tax(price): return price * tax_rate"
+        },
+        {
+          "color": "orange",
+          "name": "NameError",
+          "label": "خطأ الاسم",
+          "examples": [
+            "print(tax)"
+          ],
+          "desc": "يظهر عند استخدام متغير محلي خارج دالته.",
+          "badge": "!",
+          "demo": "print(tax)  # NameError"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "اختبر نفسك",
+      "intro": "جاوب على الأسئلة التالية ثم اضغط «تحقق من الإجابات» لتعرف نتيجتك. ويمكنك العودة للصفحة الرئيسية في أي وقت.",
+      "home": "index.html",
+      "questions": [
+        {
+          "q": "أين يمكنك استخدام المتغير المحلي؟",
+          "options": [
+            "داخل الدالة التي أنشئ فيها فقط.",
+            "في أي مكان في الملف.",
+            "قبل استدعاء الدالة فقط.",
+            "خارج الدالة التي أنشئ فيها فقط."
+          ],
+          "answer": 0
+        },
+        {
+          "q": "أي متغير في الكود التالي له نطاق عام؟",
+          "options": [
+            "price",
+            "amount",
+            "discount",
+            "المتغيرات الثلاثة كلها لها نطاق عام."
+          ],
+          "answer": 2,
+          "code": "discount = 0.2\n\ndef apply_discount(price):\n    amount = price * discount\n    return price - amount"
+        },
+        {
+          "q": "ماذا يحدث عند تنفيذ السطر الأخير من هذا الكود؟",
+          "options": [
+            "يطبع Hello! مرة ثانية.",
+            "يطبع نصًا فارغًا.",
+            "يظهر NameError.",
+            "يحول message إلى متغير عام."
+          ],
+          "answer": 2,
+          "code": "def greet():\n    message = 'Hello!'\n    print(message)\n\ngreet()\nprint(message)"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "تدرّب أكثر",
+      "intro": "أسئلة إضافية للتدريب (اختيارية). جاوب عنها ثم اضغط «تحقق من الإجابات».",
+      "home": "index.html",
+      "questions": [
+        {
+          "q": "ما ناتج الكود التالي؟",
+          "options": [
+            "10",
+            "5",
+            "NameError",
+            "None"
+          ],
+          "answer": 1,
+          "code": "def show(number):\n    number = number * 2\n\nvalue = 5\nshow(value)\nprint(value)"
+        },
+        {
+          "q": "ما ناتج الكود التالي؟",
+          "options": [
+            "name",
+            "NameError",
+            "None",
+            "Sara"
+          ],
+          "answer": 3,
+          "code": "name = 'Sara'\n\ndef say():\n    print(name)\n\nsay()"
+        },
+        {
+          "q": "ما نطاق price في الكود التالي؟",
+          "options": [
+            "محلي",
+            "عام",
+            "محلي وعام معًا",
+            "ليس متغيرًا"
+          ],
+          "answer": 0,
+          "code": "def calculate_tax(price):\n    return price * 0.1"
+        },
+        {
+          "q": "ماذا يحدث للكائن عند تمريره إلى دالة؟",
+          "options": [
+            "تنسخه Python تلقائيًا.",
+            "يُحذف بعد الاستدعاء.",
+            "يشير إليه المعامل في البداية دون نسخه.",
+            "يتحول إلى متغير عام."
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ],
+  "note": "المتغير المنشأ خارج الدوال عام، والمنشأ داخلها محلي. ومعاملات الدالة محلية، وإعادة إسنادها لا تغير المتغير الذي مررته."
+};
+/* ================== نهاية منطقة التعديل ================== */
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escA=s=>esc(s).replace(/"/g,'&quot;'); /* للقيم داخل خصائص HTML: تحمي علامات الاقتباس المزدوجة من قطع النص */
+const ar=t=>/[\u0600-\u06FF]/.test(t);
+const bi=t=>esc(t.replace(/\[[0-9A-Za-z_:\-]*\]|-\d+(?:\.\d+)?|[({<]?[A-Za-z][A-Za-z0-9_'\-=+*\/]*(?:\[[0-9A-Za-z_:\-]*\])?(?:\([A-Za-z0-9_'\-=+*\/ ,.()]*\))?(?:[ .,]+[A-Za-z0-9_'\-=+*\/<>][A-Za-z0-9_'\-=+*\/(){}<>]*)*[)}>]?/g,m=>'\u0001'+m+'\u0002')).replace(/\u0001/g,'<bdi>').replace(/\u0002/g,'</bdi>');
+const hl=s=>esc(s).replace(/(&quot;|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/g,m=>m==='&quot;'?m:`<span class="st">${m}</span>`)
+  .replace(/(^|[\s=(])(-?\d+(\.\d+)?)(?![^<]*>)/g,'$1<span class="num">$2</span>').replace(/ = /,' <span class="eq">=</span> ');
+const COLORS={green:'--green',sky:'--sky',pink:'--pink',orange:'--orange',violet:'--violet'};
+const BOX=`<svg class="art" viewBox="0 0 300 250"><g class="b"><ellipse cx="45" cy="52" rx="38" ry="30" fill="#1ea35a"/><text x="45" y="62" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Cairo">10</text></g><g class="b"><rect x="95" y="6" width="95" height="46" rx="20" fill="#2b7bf0"/><text x="142" y="38" text-anchor="middle" fill="#fff" font-size="24" font-weight="700" font-family="Cairo">"Hello"</text></g><g class="b"><ellipse cx="248" cy="54" rx="48" ry="30" fill="#ee3f86"/><text x="248" y="64" text-anchor="middle" fill="#fff" font-size="26" font-weight="800" font-family="Cairo">3.14</text></g><path d="M40 150l95-40 110 40-95 50z" fill="#e6b66a"/><path d="M40 150v60l110 38v-60z" fill="#d2994a"/><path d="M245 150v60l-95 38v-60z" fill="#be8538"/><path d="M40 150l-14-25 80-20 29 5zM245 150l22-26-80-18-22 7z" fill="#f0c882"/><text x="115" y="210" font-size="28" font-weight="800" fill="#2a1d5a" font-family="Cairo" transform="rotate(-20 115 210)">متغير</text></svg>`;
+
+const L=LESSON, $=id=>document.getElementById(id);
+document.title=L.title+' | Najm Code Academy';
+$('h1').innerHTML=bi(L.title);
+$('h2').innerHTML=bi(L.subtitle||'')+(L.highlight?` <span>${bi(L.highlight)}</span>`:'');
+$('intro').innerHTML=bi(L.intro); $('note').innerHTML=bi(L.note);
+
+$('sections').innerHTML=L.sections.map((s,i)=>{
+  const pill=`<div class="pill"><div class="n">${i+1}</div><div class="t">${bi(s.title)}</div></div>`;
+  let body='';
+  if(s.type==='text') body=`<div class="row"><div class="txt">${s.paragraphs.map(p=>`<p>${bi(p)}</p>`).join('')}</div>${s.art==='box'?BOX:(s.art||'')}</div>`;
+  if(s.type==='code') body=`<div class="row${s.wide?' wide':''}"><div class="info"><p>${bi(s.intro||'')}</p>`+
+    (s.formula?`<div class="formula"><span>${esc(s.formula[0])}</span><b>${esc(s.formula[1])}</b><span>${esc(s.formula[2])}</span></div>`:'')+
+    (s.bullets?`<ul>${s.bullets.map(b=>`<li>${bi(b)}</li>`).join('')}</ul>`:'')+`</div>
+    <div class="code"><div class="dots"><i></i><i></i><i></i></div>`+
+    s.lines.map((l,n)=>`<div class="ln" data-o="${escA(l.out||'')}"><span class="no">${n+1}</span><span>${hl(l.code)}</span></div>`).join('')+
+    `<div class="out">▶ اضغط على سطر</div></div></div>`;
+  if(s.type==='cards') body=`<p class="sub">${bi(s.intro||'')}</p><div class="types">`+s.cards.map((c,n)=>`
+    <div class="ty" style="--c:var(${COLORS[c.color]||'--green'})" data-demo="${escA(c.demo||'')}">
+      <div class="no">${n+1}</div><h4>${esc(c.name)} <small>(${esc(c.label)})</small></h4><div class="ex">مثال:</div>
+      <div class="chips">${c.examples.map(e=>`<span>${esc(e)}</span>`).join('')}</div><p>${bi(c.desc)}</p>
+      ${c.badge==='check'?'<div class="badge mk"><span class="ck">✓</span><span class="xx">✕</span></div>':`<div class="badge">${esc(c.badge)}</div>`}</div>`).join('')+
+    `</div><div class="demo">▶ اضغط على أي بطاقة لترى مثالًا</div>`;
+  if(s.type==='quiz') body=`<p class="sub">${bi(s.intro||'')}</p>`+s.questions.map((q,n)=>`<div class="qz" id="q${i}-${n}" data-a="${q.answer}"><div class="qt" dir="${ar(q.q)?'rtl':'ltr'}"><span class="qn">${n+1}</span><span>${bi(q.q)}</span></div>${q.code?`<pre class="qcode">${esc(q.code)}</pre>`:''}`+
+    q.options.map((o,k)=>`<label class="qo" dir="${ar(o)?'rtl':'ltr'}"><input type="radio" name="q${i}-${n}" value="${k}"><span>${bi(o)}</span></label>`).join('')+`</div>`).join('')+
+    `<div class="qbar" data-home="${esc(s.home||'#')}"><button class="qbtn" type="button">تحقق من الإجابات</button><a class="qhome" href="${esc(s.home||'#')}">العودة للصفحة الرئيسية</a></div><div class="qres" aria-live="polite"></div>`;
+  return `<section class="sec fade">${pill}${body}</section>`;
+}).join('');
+
+/* التفاعل */
+document.querySelectorAll('.sec').forEach(sec=>{
+  const out=sec.querySelector('.out');
+  sec.querySelectorAll('.ln').forEach(l=>l.onclick=()=>out.textContent='▶ '+l.dataset.o);
+  const demo=sec.querySelector('.demo');
+  sec.querySelectorAll('.ty').forEach(c=>c.onclick=()=>{
+    sec.querySelectorAll('.ty').forEach(x=>x.classList.remove('on'));c.classList.add('on');demo.textContent='>>> '+c.dataset.demo;});
+  const qb=sec.querySelector('.qbtn');
+  if(qb){
+    const res=sec.querySelector('.qres'), home=sec.querySelector('.qbar').dataset.home;
+    const qs=[...sec.querySelectorAll('.qz')];
+    const reset=()=>{res.className='qres';res.innerHTML='';qs.forEach(q=>q.classList.remove('ok','no'))};
+    sec.querySelectorAll('.qz input').forEach(r=>r.onchange=reset);
+    const links=ids=>ids.map(n=>`<a class="qgo" href="#q" data-t="${qs[n].id}">السؤال ${n+1}</a>`).join(' ');
+    qb.onclick=()=>{
+      const empty=[],bad=[];
+      qs.forEach((q,n)=>{q.classList.remove('ok','no');const c=q.querySelector('input:checked');
+        if(!c)empty.push(n);else if(+c.value===+q.dataset.a){q.classList.add('ok')}else{q.classList.add('no');bad.push(n)}});
+      if(empty.length){res.className='qres bad';res.innerHTML='لم تجب بعد على: '+links(empty);}
+      else if(bad.length){res.className='qres bad';res.innerHTML='هناك إجابة غير صحيحة في: '+links(bad)+'<br>راجع الإجابة وحاول مرة أخرى.';}
+      else{res.className='qres good';res.innerHTML='✓ أحسنت! أجبت على كل الأسئلة بشكل صحيح.';}
+      res.querySelectorAll('.qgo').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.t).scrollIntoView({behavior:'smooth',block:'center'})});
+    };
+  }
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+/* يضبط حجم خط صندوق الكود تلقائيًا حسب عرض الصندوق، فلا يخرج أي سطر عن حدوده */
+const MIN_FS=12;
+const fitCode=()=>{document.querySelectorAll('.code').forEach(box=>{
+  box.style.fontSize=''; box.classList.remove('wrapcode');
+  const lns=[...box.querySelectorAll('.ln')]; if(!lns.length)return;
+  let fs=parseFloat(getComputedStyle(box).fontSize)||24;
+  const over=()=>lns.some(l=>l.scrollWidth>l.clientWidth+1);
+  if(over()){
+    const r=Math.max(...lns.map(l=>l.scrollWidth/Math.max(l.clientWidth,1)));
+    fs=Math.max(fs/r*0.98,MIN_FS); box.style.fontSize=fs+'px';
+    for(let i=0;i<12&&over()&&fs>MIN_FS;i++){fs=Math.max(fs*0.95,MIN_FS);box.style.fontSize=fs+'px';}
+    if(over())box.classList.add('wrapcode');  /* أصغر حجم مقروء: نسمح للسطر بالنزول لسطر ثانٍ بدل تصغير الخط أكثر */
+  }
+});};
+fitCode();
+window.addEventListener('load',fitCode);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitCode);
+if(typeof ResizeObserver!=='undefined'){
+  const lastW=new WeakMap();
+  const ro=new ResizeObserver(es=>{let ch=false;es.forEach(e=>{const w=Math.round(e.contentRect.width);if(lastW.get(e.target)!==w){lastW.set(e.target,w);ch=true}});if(ch)fitCode();});
+  document.querySelectorAll('.code').forEach(b=>ro.observe(b));
+}else window.addEventListener('resize',fitCode);
+</script>
+<script src="JS/najm-tools.js"></script>
+</body>
+</html>

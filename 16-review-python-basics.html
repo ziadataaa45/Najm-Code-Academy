@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najm Code Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/workshop_style.css">
+</head>
+<body>
+<div class="page">
+
+<!-- ثابت: الهيدر (الشعار + عنوان الدرس يتولد من LESSON) -->
+<header>
+    <img class="laptop" src="assets/header_right_logo.png" alt="صورة الهيدر اليمنى">
+  <div class="title"><h1 id="h1"></h1><h2 id="h2"></h2></div>
+  <div class="logo"><div class="najm">Najm</div><div class="ca">Code Academy</div>
+    <svg class="sw" viewBox="0 0 190 10"><path d="M2 6 Q60 12 188 2" stroke="#5b3fd0" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+</header>
+<div class="intro fade">
+  <svg class="bulb" viewBox="0 0 70 80"><g stroke="#f5b82e" stroke-width="3" stroke-linecap="round"><path d="M35 3v8M8 18l6 5M62 18l-6 5M2 40h8M60 40h8"/></g><circle cx="35" cy="38" r="20" fill="#ffd54a"/><rect x="26" y="56" width="18" height="12" rx="3" fill="#3a46c8"/></svg>
+  <p id="intro"></p>
+</div>
+
+<main id="sections"></main>
+
+<div class="note fade">
+  <svg class="sticky" viewBox="0 0 100 90"><path d="M8 14h84v70H8z" fill="#fde28a"/><rect x="34" y="4" width="32" height="16" rx="3" fill="#3a56c8"/><text x="50" y="52" text-anchor="middle" font-size="19" font-weight="800" fill="#2a2a5a" font-family="Cairo" transform="rotate(-8 50 52)">ملاحظة</text></svg>
+  <p id="note"></p>
+  <svg class="star" viewBox="0 0 120 110"><path d="M60 6l16 34 37 4-28 25 8 37-33-19-33 19 8-37L7 44l37-4z" fill="#ffc93a" stroke="#f5a01a" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="4" fill="#3a2a1a"/><circle cx="72" cy="50" r="4" fill="#3a2a1a"/><path d="M52 62q9 9 18 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+</div>
+
+<!-- ثابت: الفوتر -->
+<footer><img alt="Najm Code Academy" src="assets/footer_logo.png"></footer>
+</div>
+<script>
+/* ============================================================
+   ✏️ هنا بس تعدّل محتوى الدرس. باقي الملف ما تلمسه.
+   أنواع الأقسام (type):
+     "text"  : عنوان + فقرات (+ رسمة الصندوق لو art:"box")
+     "code"  : شرح + معادلة + نقاط + صندوق كود تفاعلي
+     "cards" : مقدمة + بطاقات ملونة تفاعلية
+   ============================================================ */
+const C=(title,intro,lines,bullets)=>({type:"code",title,intro,wide:true,bullets,lines:lines.map(l=>({code:l[0],out:l[1]}))});
+const LESSON = {
+ title:"مراجعة", subtitle:"أساسيات", highlight:"Python",
+ intro:"نراجع هنا أهم ما تعلمناه في Python: المتغيرات، أنواع البيانات، النصوص، الأرقام، الشروط، والدوال. اضغط على أي سطر كود لترى نتيجته.",
+ sections:[
+  {type:"text",title:"المتغيرات والتعليقات",art:"box",paragraphs:[
+   "تعرّف المتغير بكتابة اسمه ثم = ثم القيمة، مثل age = 25.",
+   "يبدأ الاسم بحرف أو _ ، ويحتوي على حروف وأرقام و _ فقط، وليس من الكلمات المحجوزة مثل if و def.",
+   "الأسماء حساسة لحالة الأحرف: age و Age مختلفان. استخدم أسماء واضحة بأسلوب snake_case مثل user_age.",
+   "التعليق يبدأ بالرمز # ، وللتعليق على عدة أسطر ضع # في بداية كل سطر."]},
+  C("الطباعة وأنواع البيانات","Python لغة ديناميكية: تحدد النوع من القيمة المسندة.",[
+   ["print('Hello', 'world!')","Hello world!"],
+   ["print(type(10))","<class 'int'>"],
+   ["print(type(4.50))","<class 'float'>"],
+   ["print(type('hello'))","<class 'str'>"],
+   ["print(type(True))","<class 'bool'>"],
+   ["print(isinstance('Hi', str))","True"],
+   ["print(isinstance(12, (int, float)))","True"],
+   ["print(isinstance(True, int))","True ، لأن bool نوع خاص من int"],
+   ["print(isinstance(True, int) and not isinstance(True, bool))","False ، هكذا نستبعد القيم المنطقية"]]),
+  C("النصوص: الاقتباس والدمج","النص بين علامتي اقتباس مفردتين أو مزدوجتين، والثلاثية لعدة أسطر.",[
+   ["print(\"It's a sunny day\")","It's a sunny day"],
+   ["print('It\\'s ok')","It's ok"],
+   ["print('A\\nB')","A ثم B في سطر جديد"],
+   ["print('C:\\\\Users')","C:\\Users"],
+   ["print('hey' in 'Hello world')","False"],
+   ["print(len('Jessica'))","7"],
+   ["print('ha' * 3)","hahaha"],
+   ["print('Age: ' + str(26))","Age: 26"],
+   ["print(f'The sum is {5 + 10}')","The sum is 15"]],
+   ["\\t تعني مسافة جدولة (Tab).","دمج نص مع رقم مباشرة يسبب TypeError.","العاملان += و *= يسندان نصًا جديدًا للمتغير."]),
+  C("الفهرسة والتقطيع","الصيغة هي str[start:stop:step] ، وعنصر stop لا يدخل في النتيجة. هنا message = 'Python is fun!'",[
+   ["message[0]","'P'"],
+   ["message[-1]","'!'"],
+   ["message[:6]","'Python'"],
+   ["message[7:]","'is fun!'"],
+   ["message[-4:]","'fun!'"],
+   ["message[::2]","'Pto sfn'"],
+   ["message[::-1]","'!nuf si nohtyP'"],
+   ["message[0] = 'J'","TypeError: 'str' object does not support item assignment"]],
+   ["النصوص والأعداد والقيم المنطقية غير قابلة للتغيير (Immutable)."]),
+  C("دوال النصوص (Methods)","هذه الدوال لا تغير النص الأصلي.",[
+   ["'Jessica'.upper()","'JESSICA'"],
+   ["'Jessica'.lower()","'jessica'"],
+   ["'  hi  '.strip()","'hi'"],
+   ["'hello world'.replace('hello', 'hi')","'hi world'"],
+   ["'a-b-c'.split('-')","['a', 'b', 'c']"],
+   ["' '.join(['a', 'b'])","'a b'"],
+   ["'Naomi'.startswith('N')","True"],
+   ["'Naomi'.endswith('N')","False"],
+   ["'Los Angeles'.find('New')","-1"],
+   ["'aaaa'.count('aa')","2"],
+   ["'chocolate cake'.capitalize()","'Chocolate cake'"],
+   ["'lOS aNGELES'.title()","'Los Angeles'"],
+   ["'abc'.isupper(), 'abc'.islower()","(False, True)"],
+   ["'  jANE dOE  '.strip().title()","'Jane Doe' (تسلسل الدوال)"],
+   ["'abcabc!'.translate(str.maketrans('abc', '123'))","'123123!'"]]),
+  C("العمليات على الأرقام","جمع int مع float يعطي float.",[
+   ["56 + 5.4","61.4"],
+   ["56 / 12","4.666666666666667"],
+   ["56 // 12","4"],
+   ["56 % 12","8"],
+   ["4 ** 2","16"],
+   ["0.1 + 0.2","0.30000000000000004 (تقريب الأعداد العشرية)"],
+   ["float('7.8'), float('inf')","(7.8, inf)"],
+   ["int(3.99), int('42')","(3, 42)"],
+   ["round(7.7), round(3.14159, 2)","(8, 3.14)"],
+   ["abs(-13)","13"],
+   ["pow(2, 3), pow(2, 3, 5)","(8, 3)"]]),
+  C("الإسناد المركب وتنسيق الأرقام","العملية والإسناد في خطوة واحدة. التنسيق يغير طريقة العرض فقط.",[
+   ["x = 10; x += 5","x = 15"],
+   ["x -= 3","x = 12"],
+   ["x *= 2","x = 24"],
+   ["x /= 4","x = 6.0"],
+   ["x //= 4","x = 1.0"],
+   ["x %= 2","x = 1.0"],
+   ["x **= 3","x = 1.0"],
+   ["print(round(12.5, 2))","12.5"],
+   ["print(f'{12.5:.2f}')","12.50"]]),
+  C("المقارنة والهوية","== تقارن القيم، و is تتحقق من أنهما الكائن نفسه في الذاكرة.",[
+   ["3 == 4, 3 != 4","(False, True)"],
+   ["3 >= 4, 3 <= 4","(False, True)"],
+   ["response = False","إسناد القيمة False"],
+   ["response is None","False"],
+   ["response is not None","True"],
+   ["response is False","True"]],
+   ["None و True و False كائنات وحيدة (Singletons).","استخدم is None للتحقق من غياب القيمة."]),
+  C("الشروط","المسافة البادئة (4 مسافات) تحدد الكتلة.",[
+   ["age = 16","إسناد القيمة"],
+   ["if age >= 18:","False"],
+   ["    print('adult')","لا يُنفذ"],
+   ["elif age >= 13:","True"],
+   ["    print('teenager')","teenager"],
+   ["else:","لا يُنفذ"],
+   ["    pass","pass لا تفعل شيئًا"]],
+   ["يمكن وضع if داخل if أخرى (Nested)."]),
+  C("القيم المنطقية والعوامل","القيم الـ Falsy منها: False و None و 0 و 0.0 والنص الفارغ.",[
+   ["bool(0), bool(''), bool('Hello')","(False, False, True)"],
+   ["True and 25","25"],
+   ["19 or False","19"],
+   ["not ''","True"],
+   ["True or False and False","True"],
+   ["(True or False) and False","False"]],
+   ["and ترجع أول قيمة Falsy وإلا الثانية، و or ترجع أول قيمة Truthy وإلا الثانية.","الـ Short-circuiting: يتوقف التقييم بمجرد معرفة النتيجة.","أولوية and أعلى من or."]),
+  C("الدوال والوسائط","المعاملات (Parameters) في التعريف، والوسائط (Arguments) عند الاستدعاء.",[
+   ["def introduce(name, age=20):","age له قيمة افتراضية"],
+   ["    print(name, age)","جسم الدالة"],
+   ["introduce('Alice', 25)","Alice 25"],
+   ["introduce(age=25, name='Alice')","Alice 25"],
+   ["introduce('Alice')","Alice 20"],
+   ["introduce()","TypeError: missing 1 required positional argument: 'name'"],
+   ["introduce(name='Alice', 25)","SyntaxError: positional argument follows keyword argument"],
+   ["name = input('Name? ')","تستقبل ما يكتبه المستخدم كنص"]],
+   ["الموضعية تأتي قبل المسماة، وكل معامل يأخذ قيمة واحدة."]),
+  C("return والنطاق (Scope)","المتغير داخل الدالة محلي (Local)، وخارجها عام (Global).",[
+   ["eggs = 5","متغير عام"],
+   ["def use(eggs, n):","eggs هنا محلي ويحجب العام"],
+   ["    if n > eggs:","شرط"],
+   ["        return eggs","خروج مبكر (Early return)"],
+   ["    return eggs - n","ترجع الباقي"],
+   ["print(use(eggs, 1))","4"],
+   ["print(eggs)","5 (لم يتغير)"],
+   ["eggs = use(eggs, 1)","الآن eggs = 4"]],
+   ["بدون return ترجع الدالة None، وكذلك الدالة التي تحتوي على pass فقط.","يمكن لدالة أن تستدعي دالة أخرى."]),
+  {type:"quiz",title:"اختبر نفسك",intro:"جاوب على الأسئلة ثم اضغط «تحقق من الإجابات».",home:"index.html",questions:[
+   {q:"أي اسم متغير صحيح؟",options:["2name","user_age","class","user-age"],answer:1},
+   {q:"ما ناتج الكود التالي؟",code:"print('Python'[1:4])",options:["Pyt","yth","ytho","tho"],answer:1},
+   {q:"ما ناتج الكود التالي؟",code:"print(17 // 5, 17 % 5)",options:["3 2","2 3","3.4 2","3 5"],answer:0},
+   {q:"ما ناتج الكود التالي؟",code:"print(0 or 'hi')",options:["0","True","hi","False"],answer:2},
+   {q:"ما ناتج الكود التالي؟",code:"text = 'abc'\ntext.upper()\nprint(text)",options:["ABC","abc","Abc","TypeError"],answer:1},
+   {q:"ما ناتج الكود التالي؟",code:"def f(x):\n    x = x * 2\n\nn = 10\nprint(f(n), n)",options:["20 10","None 20","None 10","20 20"],answer:2},
+   {q:"ما ناتج الكود التالي؟",code:"print(f'{3:.2f}')",options:["3","3.0","3.00","0.32"],answer:2},
+   {q:"ما ناتج الكود التالي؟",code:"tax = 0.5\ndef total(s):\n    return s + s * tax\n\nprint(total(100))",options:["150","150.0","100.5","NameError"],answer:1}
+  ]}
+ ],
+ note:"المراجعة الجيدة تكون بالتجربة: توقّع ناتج كل سطر قبل أن تضغط عليه، ثم جرّبه في المترجم."
+};
+/* ================== نهاية منطقة التعديل ================== */
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escA=s=>esc(s).replace(/"/g,'&quot;'); /* للقيم داخل خصائص HTML: تحمي علامات الاقتباس المزدوجة من قطع النص */
+const ar=t=>/[\u0600-\u06FF]/.test(t);
+const bi=t=>esc(t.replace(/\[[0-9A-Za-z_:\-]*\]|-\d+(?:\.\d+)?|[({<]?[A-Za-z][A-Za-z0-9_'\-=+*\/]*(?:\[[0-9A-Za-z_:\-]*\])?(?:\([A-Za-z0-9_'\-=+*\/ ,.()]*\))?(?:[ .,]+[A-Za-z0-9_'\-=+*\/<>][A-Za-z0-9_'\-=+*\/(){}<>]*)*[)}>]?/g,m=>'\u0001'+m+'\u0002')).replace(/\u0001/g,'<bdi>').replace(/\u0002/g,'</bdi>');
+const hl=s=>esc(s).replace(/(&quot;|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/g,m=>m==='&quot;'?m:`<span class="st">${m}</span>`)
+  .replace(/(^|[\s=(])(-?\d+(\.\d+)?)(?![^<]*>)/g,'$1<span class="num">$2</span>').replace(/ = /,' <span class="eq">=</span> ');
+const COLORS={green:'--green',sky:'--sky',pink:'--pink',orange:'--orange',violet:'--violet'};
+const BOX=`<svg class="art" viewBox="0 0 300 250"><g class="b"><ellipse cx="45" cy="52" rx="38" ry="30" fill="#1ea35a"/><text x="45" y="62" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Cairo">10</text></g><g class="b"><rect x="95" y="6" width="95" height="46" rx="20" fill="#2b7bf0"/><text x="142" y="38" text-anchor="middle" fill="#fff" font-size="24" font-weight="700" font-family="Cairo">"Hello"</text></g><g class="b"><ellipse cx="248" cy="54" rx="48" ry="30" fill="#ee3f86"/><text x="248" y="64" text-anchor="middle" fill="#fff" font-size="26" font-weight="800" font-family="Cairo">3.14</text></g><path d="M40 150l95-40 110 40-95 50z" fill="#e6b66a"/><path d="M40 150v60l110 38v-60z" fill="#d2994a"/><path d="M245 150v60l-95 38v-60z" fill="#be8538"/><path d="M40 150l-14-25 80-20 29 5zM245 150l22-26-80-18-22 7z" fill="#f0c882"/><text x="115" y="210" font-size="28" font-weight="800" fill="#2a1d5a" font-family="Cairo" transform="rotate(-20 115 210)">متغير</text></svg>`;
+
+const L=LESSON, $=id=>document.getElementById(id);
+document.title=L.title+' | Najm Code Academy';
+$('h1').innerHTML=bi(L.title);
+$('h2').innerHTML=bi(L.subtitle||'')+(L.highlight?` <span>${bi(L.highlight)}</span>`:'');
+$('intro').innerHTML=bi(L.intro); $('note').innerHTML=bi(L.note);
+
+$('sections').innerHTML=L.sections.map((s,i)=>{
+  const pill=`<div class="pill"><div class="n">${i+1}</div><div class="t">${bi(s.title)}</div></div>`;
+  let body='';
+  if(s.type==='text') body=`<div class="row"><div class="txt">${s.paragraphs.map(p=>`<p>${bi(p)}</p>`).join('')}</div>${s.art==='box'?BOX:(s.art||'')}</div>`;
+  if(s.type==='code') body=`<div class="row${s.wide?' wide':''}"><div class="info"><p>${bi(s.intro||'')}</p>`+
+    (s.formula?`<div class="formula"><span>${esc(s.formula[0])}</span><b>${esc(s.formula[1])}</b><span>${esc(s.formula[2])}</span></div>`:'')+
+    (s.bullets?`<ul>${s.bullets.map(b=>`<li>${bi(b)}</li>`).join('')}</ul>`:'')+`</div>
+    <div class="code"><div class="dots"><i></i><i></i><i></i></div>`+
+    s.lines.map((l,n)=>`<div class="ln" data-o="${escA(l.out||'')}"><span class="no">${n+1}</span><span>${hl(l.code)}</span></div>`).join('')+
+    `<div class="out">▶ اضغط على سطر</div></div></div>`;
+  if(s.type==='cards') body=`<p class="sub">${bi(s.intro||'')}</p><div class="types">`+s.cards.map((c,n)=>`
+    <div class="ty" style="--c:var(${COLORS[c.color]||'--green'})" data-demo="${escA(c.demo||'')}">
+      <div class="no">${n+1}</div><h4>${esc(c.name)} <small>(${esc(c.label)})</small></h4><div class="ex">مثال:</div>
+      <div class="chips">${c.examples.map(e=>`<span>${esc(e)}</span>`).join('')}</div><p>${bi(c.desc)}</p>
+      ${c.badge==='check'?'<div class="badge mk"><span class="ck">✓</span><span class="xx">✕</span></div>':`<div class="badge">${esc(c.badge)}</div>`}</div>`).join('')+
+    `</div><div class="demo">▶ اضغط على أي بطاقة لترى مثالًا</div>`;
+  if(s.type==='quiz') body=`<p class="sub">${bi(s.intro||'')}</p>`+s.questions.map((q,n)=>`<div class="qz" id="q${i}-${n}" data-a="${q.answer}"><div class="qt" dir="${ar(q.q)?'rtl':'ltr'}"><span class="qn">${n+1}</span><span>${bi(q.q)}</span></div>${q.code?`<pre class="qcode">${esc(q.code)}</pre>`:''}`+
+    q.options.map((o,k)=>`<label class="qo" dir="${ar(o)?'rtl':'ltr'}"><input type="radio" name="q${i}-${n}" value="${k}"><span>${bi(o)}</span></label>`).join('')+`</div>`).join('')+
+    `<div class="qbar" data-home="${esc(s.home||'#')}"><button class="qbtn" type="button">تحقق من الإجابات</button><a class="qhome" href="${esc(s.home||'#')}">العودة للصفحة الرئيسية</a></div><div class="qres" aria-live="polite"></div>`;
+  return `<section class="sec fade">${pill}${body}</section>`;
+}).join('');
+
+/* التفاعل */
+document.querySelectorAll('.sec').forEach(sec=>{
+  const out=sec.querySelector('.out');
+  sec.querySelectorAll('.ln').forEach(l=>l.onclick=()=>out.textContent='▶ '+l.dataset.o);
+  const demo=sec.querySelector('.demo');
+  sec.querySelectorAll('.ty').forEach(c=>c.onclick=()=>{
+    sec.querySelectorAll('.ty').forEach(x=>x.classList.remove('on'));c.classList.add('on');demo.textContent='>>> '+c.dataset.demo;});
+  const qb=sec.querySelector('.qbtn');
+  if(qb){
+    const res=sec.querySelector('.qres'), home=sec.querySelector('.qbar').dataset.home;
+    const qs=[...sec.querySelectorAll('.qz')];
+    const reset=()=>{res.className='qres';res.innerHTML='';qs.forEach(q=>q.classList.remove('ok','no'))};
+    sec.querySelectorAll('.qz input').forEach(r=>r.onchange=reset);
+    const links=ids=>ids.map(n=>`<a class="qgo" href="#q" data-t="${qs[n].id}">السؤال ${n+1}</a>`).join(' ');
+    qb.onclick=()=>{
+      const empty=[],bad=[];
+      qs.forEach((q,n)=>{q.classList.remove('ok','no');const c=q.querySelector('input:checked');
+        if(!c)empty.push(n);else if(+c.value===+q.dataset.a){q.classList.add('ok')}else{q.classList.add('no');bad.push(n)}});
+      if(empty.length){res.className='qres bad';res.innerHTML='لم تجب بعد على: '+links(empty);}
+      else if(bad.length){res.className='qres bad';res.innerHTML='هناك إجابة غير صحيحة في: '+links(bad)+'<br>راجع الإجابة وحاول مرة أخرى.';}
+      else{res.className='qres good';res.innerHTML='✓ أحسنت! أجبت على كل الأسئلة بشكل صحيح.';}
+      res.querySelectorAll('.qgo').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.t).scrollIntoView({behavior:'smooth',block:'center'})});
+    };
+  }
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+/* يضبط حجم خط صندوق الكود تلقائيًا حسب عرض الصندوق، فلا يخرج أي سطر عن حدوده */
+const MIN_FS=12;
+const fitCode=()=>{document.querySelectorAll('.code').forEach(box=>{
+  box.style.fontSize=''; box.classList.remove('wrapcode');
+  const lns=[...box.querySelectorAll('.ln')]; if(!lns.length)return;
+  let fs=parseFloat(getComputedStyle(box).fontSize)||24;
+  const over=()=>lns.some(l=>l.scrollWidth>l.clientWidth+1);
+  if(over()){
+    const r=Math.max(...lns.map(l=>l.scrollWidth/Math.max(l.clientWidth,1)));
+    fs=Math.max(fs/r*0.98,MIN_FS); box.style.fontSize=fs+'px';
+    for(let i=0;i<12&&over()&&fs>MIN_FS;i++){fs=Math.max(fs*0.95,MIN_FS);box.style.fontSize=fs+'px';}
+    if(over())box.classList.add('wrapcode');  /* أصغر حجم مقروء: نسمح للسطر بالنزول لسطر ثانٍ بدل تصغير الخط أكثر */
+  }
+});};
+fitCode();
+window.addEventListener('load',fitCode);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitCode);
+if(typeof ResizeObserver!=='undefined'){
+  const lastW=new WeakMap();
+  const ro=new ResizeObserver(es=>{let ch=false;es.forEach(e=>{const w=Math.round(e.contentRect.width);if(lastW.get(e.target)!==w){lastW.set(e.target,w);ch=true}});if(ch)fitCode();});
+  document.querySelectorAll('.code').forEach(b=>ro.observe(b));
+}else window.addEventListener('resize',fitCode);
+</script>
+<script src="JS/najm-tools.js"></script>
+</body>
+</html>

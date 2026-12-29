@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنشاء شخصية RPG | Najm Code Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/workshop_style.css">
+<style>#tests{list-style:none;padding:0}#tests li{padding:4px 0}#tests .p{color:#1a8f4c}#tests .f{color:#c0392b}.sample{direction:ltr;text-align:left;font-family:'Fira Code',monospace;line-height:1.8;overflow-x:auto}</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <img class="laptop" src="assets/header_right_logo.png" alt="صورة الهيدر اليمنى">
+  <div class="title"><h1>لاب: إنشاء شخصية RPG</h1><h2>تطبيق على أساسيات <span><bdi>Python</bdi></span></h2></div>
+  <div class="logo"><div class="najm">Najm</div><div class="ca">Code Academy</div>
+    <svg class="sw" viewBox="0 0 190 10"><path d="M2 6 Q60 12 188 2" stroke="#5b3fd0" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+</header>
+<div class="intro fade show">
+  <svg class="bulb" viewBox="0 0 70 80"><g stroke="#f5b82e" stroke-width="3" stroke-linecap="round"><path d="M35 3v8M8 18l6 5M62 18l-6 5M2 40h8M60 40h8"/></g><circle cx="35" cy="38" r="20" fill="#ffd54a"/><rect x="26" y="56" width="18" height="12" rx="3" fill="#3a46c8"/></svg>
+  <p>في هذا اللاب ستبني تطبيقًا صغيرًا ينشئ شخصية لمغامرة <bdi>RPG</bdi>. اكتب الكود بنفسك، ثم اضغط «تحقق» حتى تنجح في كل الاختبارات.</p>
+</div>
+
+<section class="sec">
+  <div class="pill"><div class="n">1</div><div class="t">المطلوب</div></div>
+  <div class="txt">
+    <div class="ws-task">🎯 عرّف دالة اسمها <bdi>create_character</bdi> تأخذ بالترتيب: اسم الشخصية، ثم <bdi>strength</bdi> و<bdi>intelligence</bdi> و<bdi>charisma</bdi>.</div>
+    <p><b>التحقق من الاسم:</b></p>
+    <p>1. إذا لم يكن الاسم نصًا أرجع <bdi>The character name should be a string</bdi>.<br>
+    2. إذا كان الاسم نصًا فارغًا أرجع <bdi>The character should have a name</bdi>.<br>
+    3. إذا كان الاسم أطول من <bdi>10</bdi> حروف أرجع <bdi>The character name is too long</bdi>.<br>
+    4. إذا كان الاسم يحتوي على مسافات أرجع <bdi>The character name should not contain spaces</bdi>.</p>
+    <p><b>التحقق من الصفات:</b></p>
+    <p>1. إذا كانت أي صفة ليست عددًا صحيحًا أرجع <bdi>All stats should be integers</bdi>.<br>
+    2. إذا كانت أي صفة أقل من <bdi>1</bdi> أرجع <bdi>All stats should be no less than 1</bdi>.<br>
+    3. إذا كانت أي صفة أكبر من <bdi>4</bdi> أرجع <bdi>All stats should be no more than 4</bdi>.<br>
+    4. إذا كان مجموع الصفات لا يساوي <bdi>7</bdi> أرجع <bdi>The character should start with 7 points</bdi>.</p>
+    <p><b>الناتج:</b> إذا نجحت كل الفحوصات، أرجع نصًا من أربعة أسطر. السطر الأول اسم الشخصية، وكل سطر بعده يبدأ بالاختصار <bdi>STR</bdi> ثم <bdi>INT</bdi> ثم <bdi>CHA</bdi>، ثم مسافة، ثم نقاط ممتلئة <bdi>●</bdi> بعدد قيمة الصفة، ثم نقاط فارغة <bdi>○</bdi> حتى يصبح العدد <bdi>10</bdi>.</p>
+    <p>ناتج <bdi>create_character('ren', 4, 2, 1)</bdi>:</p>
+    <pre class="sample">ren
+STR ●●●●○○○○○○
+INT ●●○○○○○○○○
+CHA ●○○○○○○○○○</pre>
+    <p>ملاحظة: لا تستخدم <bdi>str</bdi> أو <bdi>int</bdi> كأسماء متغيرات، لأن <bdi>Python</bdi> تستخدمهما لنوعي النص والعدد الصحيح.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="pill"><div class="n ws-ic">&lt;/&gt;</div><div class="t">اكتب الكود وجرّبه</div></div>
+  <div class="pystat loading" id="pystat"><span class="spin"></span> جاري تجهيز Python…</div>
+  <div class="ed">
+    <div class="bar"><i></i><i></i><i></i><span>main.py</span></div>
+    <textarea id="code" class="code-in" dir="ltr" rows="18" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="# اكتب الكود هنا" aria-label="محرر كود Python"></textarea>
+  </div>
+  <div class="ws-btns">
+    <button class="ws-btn run" id="run" type="button" disabled>▶ تشغيل</button>
+    <button class="ws-btn chk" id="check" type="button" disabled>✓ تحقق</button>
+    <button class="ws-btn ghost" id="hintBtn" type="button">💡 تلميح</button>
+    <button class="ws-btn ghost" id="reset" type="button">↺ إعادة</button>
+  </div>
+  <div class="hintbox" id="hint" hidden>💡 افحص الاسم أولًا ثم الصفات بنفس ترتيب المطلوب. للمسافات استخدم <bdi>in</bdi>، ولتكرار النقاط اضرب النص في عدد: <bdi>full_dot * 3</bdi>، ولبدء سطر جديد استخدم <bdi>\n</bdi>. استخدم <bdi>return</bdi> وليس <bdi>print()</bdi>.</div>
+  <div class="term"><div class="tl">Terminal</div><pre id="term"></pre></div>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div>
+  <ul id="tests"></ul>
+</section>
+
+<div class="ws-home"><a class="ws-btn ghost" href="index.html">العودة للصفحة الرئيسية</a></div>
+
+<div class="note fade show" id="noteBox" style="display:none">
+  <p>أنهيت اللاب! طبّقت الدوال والشروط والتحقق من المدخلات وتكرار النصوص ودمجها.</p>
+</div>
+<footer><img alt="Najm Code Academy" src="assets/footer_logo.png"></footer>
+</div>
+<script src="JS/najm-tools.js"></script>
+<script type="text/python" id="helper">import ast, io, json, inspect, contextlib
+
+def run(src):
+    env, buf, err = {}, io.StringIO(), ""
+    with contextlib.redirect_stdout(buf):
+        try:
+            exec(compile(src, "main.py", "exec"), env)
+        except Exception as e:
+            err = type(e).__name__ + ": " + str(e)
+    return env, buf.getvalue(), err
+
+def handle(src, check_it):
+    env, out, err = run(src)
+    if not check_it:
+        return json.dumps({"out": out + err, "res": None})
+    f = env.get("create_character")
+    def call(*args):
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                return f(*args)
+        except Exception:
+            return None
+    def text(cases, want):
+        return all(call(*c) == want for c in cases)
+    def sheet(name, a, b, c):
+        lines = [name] + [k + " " + "●" * v + "○" * (10 - v) for k, v in (("STR", a), ("INT", b), ("CHA", c))]
+        return call(name, a, b, c) == "\n".join(lines)
+    ok = callable(f)
+    try:
+        params = len(inspect.signature(f).parameters) == 4
+    except (TypeError, ValueError):
+        params = False
+    res = [ok, params,
+        text([(123, 4, 2, 1), (None, 4, 2, 1), (["ren"], 4, 2, 1)], "The character name should be a string"),
+        text([("", 4, 2, 1)], "The character should have a name"),
+        text([("abcdefghijk", 4, 2, 1)], "The character name is too long"),
+        text([("ren ai", 4, 2, 1), (" ren", 4, 2, 1)], "The character name should not contain spaces"),
+        text([("ren", "4", 2, 1), ("ren", 4, 2.0, 1), ("ren", 4, 2, None)], "All stats should be integers"),
+        text([("ren", 0, 4, 3), ("ren", 4, -1, 4), ("ren", 4, 3, 0)], "All stats should be no less than 1"),
+        text([("ren", 5, 1, 1), ("ren", 1, 5, 1), ("ren", 1, 1, 5)], "All stats should be no more than 4"),
+        text([("ren", 4, 4, 4), ("ren", 2, 2, 2)], "The character should start with 7 points"),
+        sheet("ren", 4, 2, 1),
+        sheet("Zed", 1, 3, 3) and sheet("Mira", 3, 2, 2),
+        sheet("abcdefghij", 2, 4, 1)]
+    return json.dumps({"out": out + err, "res": res})
+</script>
+<script>
+const SAVE_PROGRESS = true;
+const KEY = 'najm-lab-rpg-character-v1';
+const PY_BASE = 'https://cdn.jsdelivr.net/pyodide/v0.25.1/full/';
+const STARTER = "full_dot = '●'\nempty_dot = '○'\n\n";
+const TESTS = ["دالة اسمها create_character", "الدالة تأخذ 4 معاملات", "الاسم ليس نصًا", "الاسم فارغ", "الاسم أطول من 10 حروف", "الاسم يحتوي على مسافات", "صفة ليست عددًا صحيحًا", "صفة أقل من 1", "صفة أكبر من 4", "مجموع الصفات لا يساوي 7", "create_character('ren', 4, 2, 1) ترجع الأسطر الأربعة", "قيم أخرى صحيحة ترجع الناتج الصحيح", "اسم طوله 10 حروف بالضبط مقبول"];
+const $ = id => document.getElementById(id);
+
+let st = {code:STARTER, res:null};
+if(SAVE_PROGRESS){
+  try{ const o = JSON.parse(localStorage.getItem(KEY)||'null'); if(o && typeof o.code==='string') st = o; }catch(e){}
+}
+const save = () => { if(!SAVE_PROGRESS) return; try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+
+function renderTests(){
+  const r = st.res;
+  $('tests').innerHTML = TESTS.map((t,i)=>`<li class="${r?(r[i]?'p':'f'):''}">${r?(r[i]?'✓':'✗'):'○'} ${i+1}. <bdi>${t}</bdi></li>`).join('');
+  const n = r ? r.filter(Boolean).length : 0;
+  $('noteBox').style.display = n===TESTS.length ? '' : 'none';
+  $('fb').className = r ? (n===TESTS.length?'fb ok':'fb no') : 'fb';
+  $('fb').textContent = r ? `نجحت في ${n} من ${TESTS.length} اختبارًا.` : '';
+}
+
+const workerSrc = `importScripts('${PY_BASE}pyodide.js');
+let py;
+const boot=(async()=>{try{py=await loadPyodide({indexURL:'${PY_BASE}'});py.runPython(${JSON.stringify($('helper').textContent)});postMessage({type:'ready'});}catch(e){postMessage({type:'fatal'});}})();
+onmessage=async e=>{await boot;try{py.globals.set('c',e.data.code);postMessage({type:'result',res:JSON.parse(py.runPython('handle(c,'+(e.data.check?'True':'False')+')'))});}catch(err){postMessage({type:'result',res:{out:String(err),res:null}});}};`;
+let worker, timer;
+function setStatus(kind){
+  $('pystat').className='pystat '+kind;
+  $('pystat').innerHTML = kind==='loading' ? '<span class="spin"></span> جاري تجهيز Python…'
+    : kind==='ready' ? '✓ Python جاهزة، اكتب الكود وجرّبه.' : 'تعذّر تحميل Python. تأكد من الإنترنت ثم أعد تحميل الصفحة.';
+  $('run').disabled = $('check').disabled = kind!=='ready';
+}
+function startWorker(){
+  setStatus('loading');
+  worker = new Worker(URL.createObjectURL(new Blob([workerSrc],{type:'text/javascript'})));
+  worker.onmessage = e => {
+    const d = e.data;
+    if(d.type==='ready') return setStatus('ready');
+    if(d.type==='fatal') return setStatus('fail');
+    clearTimeout(timer); setStatus('ready');
+    $('term').textContent = d.res.out || '(لا يوجد ناتج مطبوع)';
+    if(d.res.res){ st.res = d.res.res; save(); renderTests(); }
+  };
+}
+function exec(check){
+  $('run').disabled = $('check').disabled = true;
+  $('term').textContent = '… جاري التشغيل';
+  timer = setTimeout(()=>{ worker.terminate(); startWorker(); $('term').textContent='استغرق الكود وقتًا طويلًا فتم إيقافه.'; }, 12000);
+  worker.postMessage({code:$('code').value.replace(/[\u201C\u201D]/g,'"').replace(/[\u2018\u2019]/g,"'"), check});
+}
+$('run').onclick = () => exec(false);
+$('check').onclick = () => exec(true);
+$('hintBtn').onclick = () => $('hint').hidden = !$('hint').hidden;
+$('reset').onclick = () => {
+  if(!confirm('هل تريد مسح الكود؟')) return;
+  st = {code:STARTER, res:null}; save(); $('code').value=STARTER; $('term').textContent=''; renderTests();
+};
+$('code').addEventListener('input',()=>{ st.code=$('code').value; save(); });
+$('code').addEventListener('keydown',e=>{
+  if(e.key!=='Tab'||e.shiftKey) return;
+  e.preventDefault();
+  e.target.setRangeText('    ',e.target.selectionStart,e.target.selectionEnd,'end');
+  st.code=e.target.value; save();
+});
+$('code').value = st.code;
+renderTests();
+startWorker();
+</script>
+<script src="JS/najm-editor.js"></script>
+</body>
+</html>

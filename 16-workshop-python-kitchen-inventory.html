@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najm Code Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/workshop_style.css">
+<link rel="stylesheet" href="CSS/compiler_style.css">
+</head>
+<body>
+<div class="page">
+
+<!-- ثابت: الهيدر (الشعار + عنوان الدرس يتولد من LESSON) -->
+<header>
+    <img class="laptop" src="assets/header_right_logo.png" alt="صورة الهيدر اليمنى">
+  <div class="title"><h1 id="h1"></h1><h2 id="h2"></h2></div>
+  <div class="logo"><div class="najm">Najm</div><div class="ca">Code Academy</div>
+    <svg class="sw" viewBox="0 0 190 10"><path d="M2 6 Q60 12 188 2" stroke="#5b3fd0" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+</header>
+<div class="intro fade">
+  <svg class="bulb" viewBox="0 0 70 80"><g stroke="#f5b82e" stroke-width="3" stroke-linecap="round"><path d="M35 3v8M8 18l6 5M62 18l-6 5M2 40h8M60 40h8"/></g><circle cx="35" cy="38" r="20" fill="#ffd54a"/><rect x="26" y="56" width="18" height="12" rx="3" fill="#3a46c8"/></svg>
+  <p id="intro"></p>
+</div>
+
+<div class="prog fade" id="prog"></div>
+
+<section class="sec" id="stepCard">
+  <div class="pill"><div class="n" id="stepN">1</div><div class="t" id="stepT"></div></div>
+  <div class="txt" id="stepBody"></div>
+</section>
+
+<section class="sec" id="edCard">
+  <div class="pill"><div class="n ws-ic">&lt;/&gt;</div><div class="t">اكتب الكود وجرّبه</div></div>
+  <div class="pystat loading" id="pystat"></div>
+  <div class="ed">
+    <div class="bar"><i></i><i></i><i></i><span>main.py</span></div>
+    <textarea id="code" class="code-in" dir="ltr" rows="9" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="# اكتب الكود هنا" aria-label="محرر كود Python"></textarea>
+  </div>
+  <div class="ws-btns">
+    <button class="ws-btn run" id="run" type="button" disabled>▶ تشغيل</button>
+    <button class="ws-btn chk" id="check" type="button" disabled>✓ تحقق</button>
+    <button class="ws-btn ghost" id="hintBtn" type="button">💡 تلميح</button>
+    <button class="ws-btn ghost" id="reset" type="button">↺ إعادة</button>
+  </div>
+  <div class="hintbox" id="hint" hidden></div>
+  <div class="term"><div class="tl">Terminal</div><pre id="term"></pre></div>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div>
+  <div class="ws-next" id="nextBox" hidden></div>
+</section>
+
+<div class="ws-home"><a class="ws-btn ghost" href="index.html">العودة للصفحة الرئيسية</a></div>
+
+<div class="note fade" id="noteBox" style="display:none">
+  <svg class="sticky" viewBox="0 0 100 90"><path d="M8 14h84v70H8z" fill="#fde28a"/><rect x="34" y="4" width="32" height="16" rx="3" fill="#3a56c8"/><text x="50" y="52" text-anchor="middle" font-size="19" font-weight="800" fill="#2a2a5a" font-family="Cairo" transform="rotate(-8 50 52)">ملاحظة</text></svg>
+  <p id="note"></p>
+  <svg class="star" viewBox="0 0 120 110"><path d="M60 6l16 34 37 4-28 25 8 37-33-19-33 19 8-37L7 44l37-4z" fill="#ffc93a" stroke="#f5a01a" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="4" fill="#3a2a1a"/><circle cx="72" cy="50" r="4" fill="#3a2a1a"/><path d="M52 62q9 9 18 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+</div>
+
+<!-- ثابت: الفوتر -->
+<footer><img alt="Najm Code Academy" src="assets/footer_logo.png"></footer>
+</div>
+
+<script src="JS/najm-tools.js"></script>
+<script src="JS/najm-editor.js"></script>
+<script>
+/* ============================================================
+   ✏️ هنا تعدّل محتوى الورشة (الخطوات). كل خطوة فيها:
+   title: عنوان قصير | paragraphs: شرح | example: كود مثال (اختياري)
+   task: المطلوب | warn: تنبيه (اختياري) | hint: تلميح
+   والتحقق من كل خطوة موجود في دالة بايثون داخل HELPER.
+   ============================================================ */
+const WS = {
+  "title": "بناء متتبّع مخزون المطبخ",
+  "subtitle": "ورشة عملية على الدوال ونطاق المتغيرات في",
+  "highlight": "Python",
+  "intro": "في هذه الورشة ستبني متتبّعًا لمخزون المطبخ باستخدام الدوال والمعاملات وreturn والنطاق المحلي والعام. اكتب الكود بنفسك، ثم اضغط «تشغيل» لترى الناتج، و«تحقق» لتعرف هل خطوتك صحيحة.",
+  "note": "أنهيت ورشة متتبّع مخزون المطبخ! طبّقت تعريف الدوال واستدعاءها، والمعاملات والوسائط، و return، والنطاق المحلي والعام.",
+  "steps": [
+    {
+      "title": "بيانات المطبخ",
+      "paragraphs": [
+        "في هذه الورشة ستتدرب على كتابة دوال قابلة لإعادة الاستخدام وتطبيق النطاق المحلي (Local) والعام (Global) لبناء متتبّع لمخزون المطبخ.",
+        "للبدء عرّف بعض البيانات الأساسية لمخزونك."
+      ],
+      "task": "أنشئ ثلاثة متغيرات: available_eggs و available_flour و available_sugar، وأسند إليها القيم 1 و 2 و 3 بالترتيب.",
+      "hint": "اكتب كل متغير في سطر مستقل، مثل available_eggs = 1",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n"
+    },
+    {
+      "title": "دالة فحص المخزون",
+      "paragraphs": [
+        "حان وقت إنشاء دالة تفحص ما لديك في المطبخ. في Python تعرّف الدالة بالكلمة def ثم اسم الدالة ثم قوسين () ثم نقطتين :",
+        "تعتمد Python على المسافات البادئة لتحديد كتل الكود، لذا احرص على إزاحة جسم الدالة."
+      ],
+      "task": "عرّف دالة فارغة اسمها check_kitchen_stock، واستخدم pass داخلها مؤقتًا حتى لا يظهر الخطأ SyntaxError.",
+      "hint": "def check_kitchen_stock(): ثم pass بأربع مسافات في السطر التالي.",
+      "example": "def my_function():\n    pass",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    pass\n"
+    },
+    {
+      "title": "قراءة المتغيرات العامة",
+      "paragraphs": [
+        "للدوال نطاق محلي خاص بها: المتغيرات المنشأة داخل الدالة تشبه مكونات محفوظة في خزانة ذلك المطبخ، ولا يمكن الوصول إليها إلا من داخل الدالة.",
+        "لكن الدوال ليست معزولة تمامًا، فهي تستطيع قراءة المتغيرات العامة المعرّفة خارجها لإجراء الحسابات أو اتخاذ القرارات أو إنشاء متغيرات محلية جديدة."
+      ],
+      "task": "داخل check_kitchen_stock استبدل pass بمتغير جديد اسمه total_items يساوي مجموع available_eggs و available_flour و available_sugar.",
+      "hint": "total_items = available_eggs + available_flour + available_sugar",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n"
+    },
+    {
+      "title": "عرض المخزون",
+      "paragraphs": [
+        "بعد حساب الإجمالي اعرض المخزون. تذكر أنك تستطيع استخدام print() مع f-strings لإدراج المتغيرات في الناتج."
+      ],
+      "task": "داخل الدالة وأسفل total_items أضف أسطر الطباعة الأربعة التالية بالضبط.",
+      "hint": "انسخ الأسطر كما هي وبنفس إزاحة total_items.",
+      "example": "print(f'The kitchen has {total_items} total items:')\nprint(f'- {available_eggs} eggs')\nprint(f'- {available_flour} flour')\nprint(f'- {available_sugar} sugar')",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n"
+    },
+    {
+      "title": "استدعاء الدالة",
+      "paragraphs": [
+        "تقرأ Python كتلة def وتتذكر الدالة، لكنها لا تنفذ الكود داخلها فورًا.",
+        "لتنفيذه ورؤية الناتج استدعِ الدالة بكتابة اسمها متبوعًا بقوسين."
+      ],
+      "task": "في أسفل الكود وخارج الدالة استدعِ check_kitchen_stock.",
+      "hint": "check_kitchen_stock() بدون إزاحة.",
+      "example": "my_function()",
+      "expected": "The kitchen has 6 total items:\n- 1 eggs\n- 2 flour\n- 3 sugar",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n\ncheck_kitchen_stock()\n"
+    },
+    {
+      "title": "دالة بمعاملات",
+      "paragraphs": [
+        "الآن يمكنك استخدام المكونات في الطبخ. أنشئ دالة تقبل معاملات (Parameters)، وهي أماكن محجوزة للبيانات التي تمررها عند الاستدعاء.",
+        "إذا أعطيت المعامل اسم متغير عام نفسه (مثل available_eggs) فستستخدم الدالة معاملها المحلي بدل العام. يسمى هذا حجب الأسماء (Name Shadowing)."
+      ],
+      "task": "أسفل check_kitchen_stock عرّف دالة فارغة اسمها use_eggs تقبل المعاملين available_eggs و eggs_to_use بهذا الترتيب، واستخدم pass داخلها.",
+      "hint": "def use_eggs(available_eggs, eggs_to_use):",
+      "example": "def calculate_sum(a, b):\n    print(a + b)\n\ncalculate_sum(3, 1) # Output: 4",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n\ndef use_eggs(available_eggs, eggs_to_use):\n    pass\n\ncheck_kitchen_stock()\n"
+    },
+    {
+      "title": "هل البيض يكفي؟",
+      "paragraphs": [
+        "داخل use_eggs عليك التأكد من وجود بيض كافٍ للطبخ باستخدام جملة if."
+      ],
+      "task": "استبدل pass بجملة if تتحقق هل eggs_to_use أكبر (>) من available_eggs، واطبع داخلها النص The kitchen does not have enough eggs.",
+      "hint": "if eggs_to_use > available_eggs:",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n\ndef use_eggs(available_eggs, eggs_to_use):\n    if eggs_to_use > available_eggs:\n        print('The kitchen does not have enough eggs.')\n\ncheck_kitchen_stock()\n"
+    },
+    {
+      "title": "إيقاف الدالة بـ return",
+      "paragraphs": [
+        "إذا لم يكن البيض كافيًا فلا ينبغي أن تطبخ. توقف الكلمة return تنفيذ الدالة فورًا وتعيد القيمة إلى مكان الاستدعاء."
+      ],
+      "task": "داخل كتلة if وأسفل جملة الطباعة استخدم return لإرجاع قيمة available_eggs.",
+      "hint": "return available_eggs بنفس إزاحة print.",
+      "example": "def cook_dish():\n    message = \"The dish is ready to serve!\"\n    return message\n    print(\"This line will never run.\")\n\nprint(cook_dish())  # Output: The dish is ready to serve!",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n\ndef use_eggs(available_eggs, eggs_to_use):\n    if eggs_to_use > available_eggs:\n        print('The kitchen does not have enough eggs.')\n        return available_eggs\n\ncheck_kitchen_stock()\n"
+    },
+    {
+      "title": "استخدام البيض",
+      "paragraphs": [
+        "إذا كان الشرط False (أي لديك بيض كافٍ) تتخطى الدالة كتلة if وتكمل بقية الكود."
+      ],
+      "task": "خارج كتلة if (بنفس إزاحة كلمة if) اطبع f'{eggs_to_use} egg(s) used out of {available_eggs} available.' ثم في السطر التالي أرجع عدد البيض المتبقي بطرح eggs_to_use من available_eggs.",
+      "hint": "print(f'...') ثم return available_eggs - eggs_to_use",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n\ndef use_eggs(available_eggs, eggs_to_use):\n    if eggs_to_use > available_eggs:\n        print('The kitchen does not have enough eggs.')\n        return available_eggs\n    print(f'{eggs_to_use} egg(s) used out of {available_eggs} available.')\n    return available_eggs - eggs_to_use\n\ncheck_kitchen_stock()\n"
+    },
+    {
+      "title": "تمرير الوسائط",
+      "paragraphs": [
+        "عند استدعاء دالة لها معاملات تمرر القيم داخل القوسين، وتسمى وسائط (Arguments). تُربط بالمعاملات حسب الترتيب: في المثال تذهب 3 إلى a و 1 إلى b."
+      ],
+      "task": "في أسفل الكود استدعِ use_eggs ومرر لها المتغير العام available_eggs والعدد 1 (عدد البيض المطلوب استخدامه).",
+      "hint": "use_eggs(available_eggs, 1)",
+      "example": "def calculate_sum(a, b):\n    print(a + b)\n\ncalculate_sum(3, 1) # Output: 4",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n\ndef use_eggs(available_eggs, eggs_to_use):\n    if eggs_to_use > available_eggs:\n        print('The kitchen does not have enough eggs.')\n        return available_eggs\n    print(f'{eggs_to_use} egg(s) used out of {available_eggs} available.')\n    return available_eggs - eggs_to_use\n\ncheck_kitchen_stock()\nuse_eggs(available_eggs, 1)\n"
+    },
+    {
+      "title": "توقّع القيمة",
+      "paragraphs": [
+        "استدعيت للتو use_eggs(available_eggs, 1). تذكر من درس النطاق أن معاملات الدالة متغيرات محلية، وأن إرجاع قيمة لا يحدّث المتغير العام الممرر تلقائيًا.",
+        "توقّع قيمة المتغير العام available_eggs بعد هذا الاستدعاء."
+      ],
+      "task": "في أسفل الكود استخدم print() لطباعة available_eggs وتحقق من توقعك.",
+      "hint": "print(available_eggs)",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n\ndef use_eggs(available_eggs, eggs_to_use):\n    if eggs_to_use > available_eggs:\n        print('The kitchen does not have enough eggs.')\n        return available_eggs\n    print(f'{eggs_to_use} egg(s) used out of {available_eggs} available.')\n    return available_eggs - eggs_to_use\n\ncheck_kitchen_stock()\nuse_eggs(available_eggs, 1)\nprint(available_eggs)\n"
+    },
+    {
+      "title": "دالة تستدعي دالة",
+      "paragraphs": [
+        "يمكن لدالة أن تستدعي دالة أخرى وتستخدم القيمة التي ترجعها. ستنشئ دالة تتحقق من توفر بيضة وتستدعي use_eggs لاستخدامها."
+      ],
+      "task": "أسفل print(available_eggs) عرّف دالة فارغة اسمها make_fried_egg معاملها الوحيد available_eggs، واستخدم pass داخلها.",
+      "hint": "def make_fried_egg(available_eggs):",
+      "example": "def calculate_sum(a, b):\n    return a + b\n\ndef show_total(a, b):\n    total = calculate_sum(a, b)\n    print(total)\n\nshow_total(3, 4) # 7",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n\ndef use_eggs(available_eggs, eggs_to_use):\n    if eggs_to_use > available_eggs:\n        print('The kitchen does not have enough eggs.')\n        return available_eggs\n    print(f'{eggs_to_use} egg(s) used out of {available_eggs} available.')\n    return available_eggs - eggs_to_use\n\ncheck_kitchen_stock()\nuse_eggs(available_eggs, 1)\nprint(available_eggs)\n\ndef make_fried_egg(available_eggs):\n    pass\n"
+    },
+    {
+      "title": "التحقق من المكونات",
+      "paragraphs": [
+        "قبل قلي البيضة تأكد من توفر المكونات بمقارنة عدد البيض المتاح بالعدد الذي تحتاجه الوصفة."
+      ],
+      "task": "داخل make_fried_egg استبدل pass بمتغير اسمه has_enough_eggs يحمل نتيجة التحقق من أن available_eggs أكبر من أو يساوي 1.",
+      "hint": "has_enough_eggs = available_eggs >= 1",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n\ndef use_eggs(available_eggs, eggs_to_use):\n    if eggs_to_use > available_eggs:\n        print('The kitchen does not have enough eggs.')\n        return available_eggs\n    print(f'{eggs_to_use} egg(s) used out of {available_eggs} available.')\n    return available_eggs - eggs_to_use\n\ncheck_kitchen_stock()\nuse_eggs(available_eggs, 1)\nprint(available_eggs)\n\ndef make_fried_egg(available_eggs):\n    has_enough_eggs = available_eggs >= 1\n"
+    },
+    {
+      "title": "if / else وتحديث العدد",
+      "paragraphs": [
+        "استدعاؤك السابق لـ use_eggs أرجع العدد المتبقي لكنك لم تحفظه. هذه المرة ستلتقط القيمة المرجعة بإسنادها إلى متغير لتحديث العدد المحلي."
+      ],
+      "task": "استخدم if/else لفحص has_enough_eggs. إذا كانت True فأسند إلى available_eggs ناتج use_eggs(available_eggs, 1) واطبع Made a fried egg. Yummy! وإلا فاطبع داخل else النص Could not make a fried egg. Not enough eggs!",
+      "hint": "if has_enough_eggs: ثم السطرين، ثم else: بنفس إزاحة if.",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n\ndef use_eggs(available_eggs, eggs_to_use):\n    if eggs_to_use > available_eggs:\n        print('The kitchen does not have enough eggs.')\n        return available_eggs\n    print(f'{eggs_to_use} egg(s) used out of {available_eggs} available.')\n    return available_eggs - eggs_to_use\n\ncheck_kitchen_stock()\nuse_eggs(available_eggs, 1)\nprint(available_eggs)\n\ndef make_fried_egg(available_eggs):\n    has_enough_eggs = available_eggs >= 1\n    if has_enough_eggs:\n        available_eggs = use_eggs(available_eggs, 1)\n        print('Made a fried egg. Yummy!')\n    else:\n        print('Could not make a fried egg. Not enough eggs!')\n"
+    },
+    {
+      "title": "إرجاع العدد",
+      "paragraphs": [
+        "دالتك الآن تتحقق من توفر البيضة وتحدّث العدد المحلي. أرجع هذا العدد ليمكن استخدامه خارج الدالة."
+      ],
+      "task": "في نهاية make_fried_egg أرجع available_eggs، وتأكد أن السطر ليس داخل كتلتي if أو else.",
+      "hint": "return available_eggs بنفس إزاحة if.",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n\ndef use_eggs(available_eggs, eggs_to_use):\n    if eggs_to_use > available_eggs:\n        print('The kitchen does not have enough eggs.')\n        return available_eggs\n    print(f'{eggs_to_use} egg(s) used out of {available_eggs} available.')\n    return available_eggs - eggs_to_use\n\ncheck_kitchen_stock()\nuse_eggs(available_eggs, 1)\nprint(available_eggs)\n\ndef make_fried_egg(available_eggs):\n    has_enough_eggs = available_eggs >= 1\n    if has_enough_eggs:\n        available_eggs = use_eggs(available_eggs, 1)\n        print('Made a fried egg. Yummy!')\n    else:\n        print('Could not make a fried egg. Not enough eggs!')\n    return available_eggs\n"
+    },
+    {
+      "title": "تحديث المتغير العام",
+      "paragraphs": [
+        "معاملات الدالة متغيرات محلية. الإسناد available_eggs = use_eggs(available_eggs, 1) يغيّر المعامل المحلي فقط، أما المتغير العام فما زال يشير إلى 1.",
+        "لتحديث مخزونك الفعلي اكتب فوق المتغير العام القيمة التي ترجعها make_fried_egg."
+      ],
+      "task": "في آخر الكود استدعِ make_fried_egg ومرر لها available_eggs، وأسند النتيجة إلى المتغير العام available_eggs.",
+      "hint": "available_eggs = make_fried_egg(available_eggs)",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n\ndef use_eggs(available_eggs, eggs_to_use):\n    if eggs_to_use > available_eggs:\n        print('The kitchen does not have enough eggs.')\n        return available_eggs\n    print(f'{eggs_to_use} egg(s) used out of {available_eggs} available.')\n    return available_eggs - eggs_to_use\n\ncheck_kitchen_stock()\nuse_eggs(available_eggs, 1)\nprint(available_eggs)\n\ndef make_fried_egg(available_eggs):\n    has_enough_eggs = available_eggs >= 1\n    if has_enough_eggs:\n        available_eggs = use_eggs(available_eggs, 1)\n        print('Made a fried egg. Yummy!')\n    else:\n        print('Could not make a fried egg. Not enough eggs!')\n    return available_eggs\n\navailable_eggs = make_fried_egg(available_eggs)\n"
+    },
+    {
+      "title": "لحظة الحقيقة",
+      "paragraphs": [
+        "لقد حدّثت المتغير العام بالقيمة الجديدة. افحص مخزونك مرة أخيرة لتتأكد أن عدد البيض قلّ فعلًا."
+      ],
+      "task": "في نهاية الكود تمامًا استدعِ check_kitchen_stock() مرة أخرى. يجب أن ترى أن المطبخ فيه الآن 0 بيضة.",
+      "hint": "check_kitchen_stock()",
+      "expected": "The kitchen has 5 total items:\n- 0 eggs\n- 2 flour\n- 3 sugar",
+      "answer": "available_eggs = 1\navailable_flour = 2\navailable_sugar = 3\n\ndef check_kitchen_stock():\n    total_items = available_eggs + available_flour + available_sugar\n    print(f'The kitchen has {total_items} total items:')\n    print(f'- {available_eggs} eggs')\n    print(f'- {available_flour} flour')\n    print(f'- {available_sugar} sugar')\n\ndef use_eggs(available_eggs, eggs_to_use):\n    if eggs_to_use > available_eggs:\n        print('The kitchen does not have enough eggs.')\n        return available_eggs\n    print(f'{eggs_to_use} egg(s) used out of {available_eggs} available.')\n    return available_eggs - eggs_to_use\n\ncheck_kitchen_stock()\nuse_eggs(available_eggs, 1)\nprint(available_eggs)\n\ndef make_fried_egg(available_eggs):\n    has_enough_eggs = available_eggs >= 1\n    if has_enough_eggs:\n        available_eggs = use_eggs(available_eggs, 1)\n        print('Made a fried egg. Yummy!')\n    else:\n        print('Could not make a fried egg. Not enough eggs!')\n    return available_eggs\n\navailable_eggs = make_fried_egg(available_eggs)\ncheck_kitchen_stock()\n"
+    }
+  ]
+};
+/* ================== نهاية منطقة التعديل ================== */
+/* هل يُحفظ تقدّم الطالب عند تحديث الصفحة؟
+   false = عند التحديث (Refresh) تبدأ الورشة من الخطوة الأولى من جديد
+   true  = يكمل الطالب من الخطوة التي توقف عندها */
+const SAVE_PROGRESS = true;
+/* ================== نهاية منطقة التعديل ================== */
+
+const HELPER = "import ast, io, json, contextlib\ndef fdef(t,n):\n    return next((x for x in t.body if isinstance(x,ast.FunctionDef) and x.name==n),None)\ndef need(t,n,params):\n    f=fdef(t,n)\n    assert f, \"لم أجد الدالة %s. عرّفها باستخدام def.\" % n\n    assert [a.arg for a in f.args.args]==params, \"معاملات الدالة %s يجب أن تكون: (%s)\" % (n, \", \".join(params))\n    return f\ndef call(ns,n,*a):\n    b=io.StringIO()\n    with contextlib.redirect_stdout(b):\n        r=ns[n](*a)\n    return r,b.getvalue().splitlines()\ndef top(t):\n    return [ast.unparse(x) for x in t.body]\ndef stock(e):\n    return ['The kitchen has %d total items:'%(e+5),'- %d eggs'%e,'- 2 flour','- 3 sugar']\ndef has_block(lines,b):\n    return any(lines[i:i+len(b)]==b for i in range(len(lines)))\nNOEGG='The kitchen does not have enough eggs.'\nYUM='Made a fried egg. Yummy!'\nNO='Could not make a fried egg. Not enough eggs!'\n\ndef verify(i,ns,t,out):\n    if i==1:\n        for k,v in (('available_eggs',1),('available_flour',2),('available_sugar',3)):\n            assert type(ns.get(k)) is int and ns[k]==v, \"أنشئ المتغير %s بالقيمة %d.\" % (k,v)\n        return\n    f=need(t,'check_kitchen_stock',[])\n    if i==2:\n        assert any(isinstance(x,ast.Pass) for x in f.body), \"ضع pass داخل جسم الدالة.\"\n    if i==3:\n        v=next((x.value for x in f.body if isinstance(x,ast.Assign) and ast.unparse(x.targets[0])=='total_items'),None)\n        assert v is not None, \"أنشئ المتغير total_items داخل الدالة.\"\n        assert {n.id for n in ast.walk(v) if isinstance(n,ast.Name)}=={'available_eggs','available_flour','available_sugar'} and call(ns,'check_kitchen_stock') is not None, \"اجمع المتغيرات الثلاثة.\"\n    if i>=4:\n        e=ns.get('available_eggs')\n        assert has_block(call(ns,'check_kitchen_stock')[1],stock(e)), \"راجع أسطر print الأربعة داخل الدالة: النص والترتيب.\"\n    if i>=5:\n        assert 'check_kitchen_stock()' in top(t) and has_block(out,stock(1)), \"استدعِ check_kitchen_stock() في أسفل الكود خارج الدالة.\"\n    if i<6: return\n    u=need(t,'use_eggs',['available_eggs','eggs_to_use'])\n    assert t.body.index(u)>t.body.index(f), \"عرّف use_eggs أسفل check_kitchen_stock.\"\n    if i==6:\n        assert any(isinstance(x,ast.Pass) for x in u.body), \"ضع pass داخل use_eggs.\"\n    if i>=7:\n        r,o=call(ns,'use_eggs',2,5)\n        assert any(isinstance(x,ast.If) for x in u.body) and o[:1]==[NOEGG] and NOEGG not in call(ns,'use_eggs',5,2)[1], \"استخدم if eggs_to_use > available_eggs واطبع رسالة عدم كفاية البيض.\"\n    if i>=8:\n        assert r==2 and o==[NOEGG], \"داخل كتلة if وبعد الطباعة اكتب return available_eggs.\"\n    if i>=9:\n        r,o=call(ns,'use_eggs',5,2)\n        assert o==['2 egg(s) used out of 5 available.'], \"خارج كتلة if اطبع رسالة عدد البيض المستخدم بنفس النص.\"\n        assert r==3, \"أرجع available_eggs - eggs_to_use.\"\n    if i>=10:\n        assert any(s=='use_eggs(available_eggs, 1)' or s.endswith('= use_eggs(available_eggs, 1)') for s in top(t)) if i==10 else 'use_eggs(available_eggs, 1)' in top(t), \"استدعِ use_eggs(available_eggs, 1) في أسفل الكود.\"\n    if i>=11:\n        assert 'print(available_eggs)' in top(t) and '1' in out, \"اطبع available_eggs في أسفل الكود بدون تعديل قيمته.\"\n    if i<12: return\n    m=need(t,'make_fried_egg',['available_eggs'])\n    assert t.body.index(m)>top(t).index('print(available_eggs)'), \"عرّف make_fried_egg أسفل print(available_eggs).\"\n    if i==12:\n        assert any(isinstance(x,ast.Pass) for x in m.body), \"ضع pass داخل make_fried_egg.\"\n    if i>=13:\n        assert any(ast.unparse(x) in ('has_enough_eggs = available_eggs >= 1',) for x in m.body), \"داخل الدالة: has_enough_eggs = available_eggs >= 1\"\n    if i>=14:\n        c=next((x for x in m.body if isinstance(x,ast.If) and 'has_enough_eggs' in ast.unparse(x.test)),None)\n        assert c and c.orelse, \"استخدم if/else لفحص has_enough_eggs.\"\n        assert 'available_eggs = use_eggs(available_eggs, 1)' in [ast.unparse(x) for x in c.body], \"داخل if اكتب: available_eggs = use_eggs(available_eggs, 1)\"\n        assert YUM in call(ns,'make_fried_egg',1)[1] and call(ns,'make_fried_egg',0)[1]==[NO], \"راجع نص الرسالتين ومكان كل منهما.\"\n    if i>=15:\n        assert call(ns,'make_fried_egg',3)[0]==2 and call(ns,'make_fried_egg',0)[0]==0, \"أرجع available_eggs في نهاية الدالة خارج if و else.\"\n    if i>=16:\n        assert 'available_eggs = make_fried_egg(available_eggs)' in top(t) and ns['available_eggs']==0, \"في آخر الكود: available_eggs = make_fried_egg(available_eggs)\"\n    if i>=17:\n        assert top(t)[-1]=='check_kitchen_stock()' and has_block(out,stock(0)), \"استدعِ check_kitchen_stock() في آخر سطر من الكود.\"\n\nMSGS=['أنشأت بيانات المخزون.', 'عرّفت أول دالة.', 'الدالة قرأت المتغيرات العامة.', 'أسطر العرض جاهزة.', 'استدعيت الدالة وظهر المخزون.', 'عرّفت دالة بمعاملين.', 'الشرط يعمل.', 'الدالة تتوقف عند return.', 'الدالة ترجع العدد المتبقي.', 'مررت الوسائط بنجاح.', 'الناتج ما زال 1 لأنك لم تسند العدد المرجع إلى المتغير العام. ستفعل ذلك في الخطوات القادمة.', 'عرّفت make_fried_egg.', 'أصبح لديك متغير منطقي للتحقق.', 'الدالة تستدعي دالة أخرى وتحفظ الناتج.', 'الدالة ترجع العدد المحدّث.', 'تم تحديث المخزون العام.', 'مبروك! اكتملت ورشة متتبّع مخزون المطبخ.']\n\ndef run_and_check(code, step, check):\n    res = {'ok': False, 'checked': bool(check), 'out': '', 'kind': '', 'err': '', 'line': None, 'msg': ''}\n    ns = {'__name__': '__main__'}\n    buf = io.StringIO()\n    try:\n        tree = ast.parse(code, '<main.py>')\n        compiled = compile(tree, '<main.py>', 'exec')\n        with contextlib.redirect_stdout(buf):\n            exec(compiled, ns)\n    except BaseException as e:\n        res['kind'] = type(e).__name__\n        res['err'] = getattr(e, 'msg', None) or str(e)\n        ln = getattr(e, 'lineno', None)\n        if ln is None:\n            tb = e.__traceback__\n            while tb is not None:\n                if tb.tb_frame.f_code.co_filename == '<main.py>':\n                    ln = tb.tb_lineno\n                tb = tb.tb_next\n        res['line'] = ln\n        res['out'] = buf.getvalue()\n        return json.dumps(res)\n    res['out'] = buf.getvalue()\n    if check:\n        try:\n            verify(int(step), ns, tree, res['out'].splitlines())\n            res['ok'], res['msg'] = True, MSGS[int(step)-1]\n        except AssertionError as e:\n            res['msg'] = str(e)\n        except Exception:\n            res['msg'] = 'تعذّر التحقق. راجع كود الدوال.'\n    return json.dumps(res)\n";
+const PY_BASE = 'https://cdn.jsdelivr.net/pyodide/v0.25.1/full/';
+const KEY = 'najm-ws-kitchen-inventory-v1';
+const N = WS.steps.length;
+const $ = id => document.getElementById(id);
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const bi=t=>esc(t.replace(/\[[0-9A-Za-z_:\-]*\]|-\d+(?:\.\d+)?|[({<]?[A-Za-z][A-Za-z0-9_'\-=+*\/]*(?:\[[0-9A-Za-z_:\-]*\])?(?:\([A-Za-z0-9_'\-=+*\/ ,.()]*\))?(?:[ .,]+[A-Za-z0-9_'\-=+*\/<>][A-Za-z0-9_'\-=+*\/(){}<>]*)*[)}>]?/g,m=>'\u0001'+m+'\u0002')).replace(/\u0001/g,'<bdi>').replace(/\u0002/g,'</bdi>');
+const hlCode=s=>esc(s).replace(/(&quot;|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/g,m=>m==='&quot;'?m:`<span class="st">${m}</span>`)
+  .replace(/(^|[\s=(])(-?\d+(\.\d+)?)(?![^<]*>)/g,'$1<span class="num">$2</span>').replace(/ = /,' <span class="eq">=</span> ');
+const hlLine=line=>{const i=line.indexOf(' # ');return i<0?hlCode(line):hlCode(line.slice(0,i))+' <span class="cm">'+esc(line.slice(i+1))+'</span>'};
+const hlBlock=code=>code.split('\n').map(hlLine).join('\n');
+
+document.title = WS.title + ' | Najm Code Academy';
+$('h1').innerHTML = bi(WS.title);
+$('h2').innerHTML = bi(WS.subtitle) + ` <span>${bi(WS.highlight)}</span>`;
+$('intro').innerHTML = bi(WS.intro);
+$('note').innerHTML = bi(WS.note);
+document.querySelectorAll('.fade').forEach(el=>el.classList.add('show'));
+
+/* ---------- الحالة (تُحفظ في المتصفح ليكمل الطالب من حيث توقف) ---------- */
+let st = {cur:0, done:[], codes:[]};
+if(SAVE_PROGRESS){
+  try{
+    const o = JSON.parse(localStorage.getItem(KEY)||'null');
+    if(o && Number.isInteger(o.cur) && Array.isArray(o.done) && Array.isArray(o.codes)) st = o;
+  }catch(e){}
+}else{
+  try{ localStorage.removeItem(KEY); }catch(e){}
+}
+const maxStep = () => { let i=0; while(i<N && st.done[i]) i++; return Math.min(i, N-1); };
+if(!(st.cur>=0 && st.cur<N) || st.cur>maxStep()) st.cur = maxStep();
+const save = () => { if(!SAVE_PROGRESS) return; try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+
+/* ---------- محرك بايثون (Pyodide) داخل Web Worker ---------- */
+const workerSrc = `importScripts('${PY_BASE}pyodide.js');
+let py=null;
+const boot=(async()=>{try{py=await loadPyodide({indexURL:'${PY_BASE}'});py.runPython(${JSON.stringify(HELPER)});postMessage({type:'ready'});}catch(err){postMessage({type:'fatal',msg:String(err)});}})();
+onmessage=async e=>{await boot;const d=e.data;if(!py){postMessage({type:'fatal'});return;}
+try{py.globals.set('student_code',d.code);const r=py.runPython('run_and_check(student_code,'+d.step+','+(d.check?'True':'False')+')');postMessage({type:'result',id:d.id,res:JSON.parse(r)});}
+catch(err){postMessage({type:'result',id:d.id,res:{ok:false,checked:!!d.check,out:'',kind:'InternalError',err:String(err),line:null,msg:''}});}};`;
+let worker=null, ready=false, seq=0; const pending=new Map();
+const TIMEOUT=12000;
+
+function setStatus(kind){
+  const el=$('pystat'); el.className='pystat '+kind;
+  el.innerHTML = kind==='loading' ? '<span class="spin"></span> جاري تجهيز Python… قد يستغرق ذلك بعض الوقت في أول مرة.'
+    : kind==='ready' ? '✓ Python جاهزة، اكتب الكود وجرّبه.'
+    : 'تعذّر تحميل Python. تأكد من اتصالك بالإنترنت ثم أعد تحميل الصفحة.';
+  const dis = kind!=='ready';
+  $('run').disabled=dis; $('check').disabled=dis;
+}
+function startWorker(){
+  ready=false; setStatus('loading');
+  try{
+    worker=new Worker(URL.createObjectURL(new Blob([workerSrc],{type:'text/javascript'})));
+  }catch(e){ setStatus('fail'); return; }
+  worker.onmessage=e=>{
+    const d=e.data;
+    if(d.type==='ready'){ready=true;setStatus('ready');}
+    else if(d.type==='fatal'){setStatus('fail');}
+    else if(d.type==='result'){const p=pending.get(d.id); if(p){pending.delete(d.id);clearTimeout(p.t);p.resolve(d.res);}}
+  };
+  worker.onerror=()=>{ if(!ready) setStatus('fail'); };
+}
+function execPy(code, step, check){
+  return new Promise(resolve=>{
+    const id=++seq;
+    const t=setTimeout(()=>{pending.delete(id);try{worker.terminate()}catch(e){} startWorker(); resolve({timeout:true});},TIMEOUT);
+    pending.set(id,{resolve,t});
+    worker.postMessage({id,code,step,check});
+  });
+}
+
+/* ---------- واجهة الخطوة ---------- */
+const norm = c => c.replace(/\r/g,'').replace(/[\u201C\u201D\u201E\u201F]/g,'"').replace(/[\u2018\u2019\u201A\u201B]/g,"'").replace(/\u00A0/g,' ').replace(/\u060C/g,',');
+const ERR_AR = {
+  IndentationError: 'هناك خطأ في المسافات البادئة. أزح جسم الدالة أو كتلة if، ولا تضع مسافات زائدة قبل الأسطر الأخرى.',
+  SyntaxError: 'هناك خطأ في كتابة الكود. راجع علامات الاقتباس والأقواس والنقطتين :',
+  NameError: 'Python لا تعرف هذا الاسم. تأكد من كتابة الاسم بدقة ومن تعريفه قبل استخدامه.',
+  TypeError: 'هناك خطأ في نوع القيم أو في وسائط الدالة. راجع الكود.'
+};
+
+function renderProg(){
+  $('prog').classList.toggle('many',N>12);
+  const m=maxStep();
+  $('prog').innerHTML = WS.steps.map((s,i)=>`<button type="button" data-i="${i}" class="${i===st.cur?'cur':''} ${st.done[i]?'done':''}" ${i>m?'disabled':''} aria-label="الخطوة ${i+1}">${st.done[i]&&i!==st.cur?'✓':i+1}</button>`).join('');
+  $('prog').querySelectorAll('button').forEach(b=>b.onclick=()=>goTo(+b.dataset.i));
+}
+function renderNext(){
+  const box=$('nextBox');
+  const allDone = st.done.slice(0,N).filter(Boolean).length===N;
+  let html='';
+  if(st.cur>0) html+='<button class="ws-btn ghost" id="prev" type="button">→ الخطوة السابقة</button>';
+  if(st.done[st.cur] && st.cur<N-1) html+='<button class="ws-btn go" id="next" type="button">الخطوة التالية ←</button>';
+  else if(st.done[st.cur] && st.cur===N-1) html+='<a class="ws-btn go" href="index.html">العودة للصفحة الرئيسية</a>';
+  box.innerHTML=html; box.hidden=!html;
+  if($('prev')) $('prev').onclick=()=>goTo(st.cur-1);
+  if($('next')) $('next').onclick=()=>goTo(st.cur+1);
+  $('noteBox').style.display = allDone ? '' : 'none';
+}
+function renderStep(){
+  const s=WS.steps[st.cur];
+  $('stepN').textContent=st.cur+1; $('stepT').innerHTML=bi(s.title);
+  $('stepBody').innerHTML =
+    s.paragraphs.map(p=>typeof p==='string'?`<p>${bi(p)}</p>`:`<pre class="ws-ex">${hlBlock(p.code)}</pre>`).join('') +
+    (s.example?`<pre class="ws-ex">${hlBlock(s.example)}</pre>`:'') +
+    `<div class="ws-task">🎯 ${bi(s.task)}</div>` +
+    (s.expected?`<div class="ws-lab">الناتج المطلوب في الـ Terminal:</div><pre class="ws-ex ws-exp">${esc(s.expected)}</pre>`:'') +
+    (s.warn?`<div class="ws-warn">⚠️ ${bi(s.warn)}</div>`:'');
+  const code = st.codes[st.cur]!==undefined ? st.codes[st.cur] : (st.cur>0 ? (st.codes[st.cur-1]||'') : '');
+  $('code').value = code;
+  $('hint').hidden=true; $('hint').innerHTML='';
+  $('term').textContent=''; $('term').className='';
+  const fb=$('fb');
+  if(st.done[st.cur]){ fb.className='fb ok'; fb.textContent='✓ أكملت هذه الخطوة بنجاح. يمكنك الانتقال إلى الخطوة التالية.'; }
+  else { fb.className='fb'; fb.textContent=''; }
+  renderProg(); renderNext();
+}
+function goTo(i){
+  st.codes[st.cur]=$('code').value;
+  if(st.codes[i]===undefined) st.codes[i]=st.codes[i-1]||'';
+  st.cur=i; save(); renderStep();
+  $('stepCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+async function runCode(check){
+  if(!ready) return;
+  const code=norm($('code').value);
+  st.codes[st.cur]=$('code').value; save();
+  ['run','check'].forEach(id=>$(id).disabled=true);
+  $('term').className=''; $('term').textContent='… جاري التشغيل';
+  const r=await execPy(code, st.cur+1, check);
+  if(ready) ['run','check'].forEach(id=>$(id).disabled=false);
+  const fb=$('fb');
+  if(r.timeout){
+    $('term').textContent=''; fb.className='fb no';
+    fb.textContent='استغرق الكود وقتًا طويلًا فتم إيقافه. راجع الكود وحاول مرة أخرى.'; return;
+  }
+  let out=r.out||'';
+  if(r.kind){
+    const where=r.line?`  File "main.py", line ${r.line}\n`:'';
+    out+=(out&&!out.endsWith('\n')?'\n':'')+'Traceback (most recent call last):\n'+where+`${r.kind}: ${r.err}`;
+    $('term').className='err';
+    fb.className='fb no'; fb.textContent=ERR_AR[r.kind]||'ظهر خطأ أثناء تشغيل الكود. راجع الرسالة في الـ Terminal.';
+  } else {
+    $('term').className='';
+    if(check){
+      if(r.ok){ st.done[st.cur]=true; save(); fb.className='fb ok'; fb.textContent='✓ '+r.msg; renderProg(); renderNext(); }
+      else { fb.className='fb no'; fb.textContent=r.msg; }
+    } else { fb.className='fb'; fb.textContent=''; }
+  }
+  $('term').textContent = out || (r.kind?'':'(لا يوجد ناتج مطبوع)');
+}
+
+$('run').onclick=()=>runCode(false);
+$('check').onclick=()=>runCode(true);
+$('reset').onclick=()=>{
+  const prev = st.cur>0 ? (st.codes[st.cur-1]||'') : '';
+  if(!confirm('هل تريد إرجاع الكود إلى بداية هذه الخطوة؟')) return;
+  $('code').value=prev; st.codes[st.cur]=prev; save();
+  $('term').textContent=''; $('fb').className='fb'; $('fb').textContent='';
+};
+$('hintBtn').onclick=()=>{
+  const h=$('hint');
+  if(!h.hidden){ h.hidden=true; return; }
+  h.hidden=false;
+  h.innerHTML=`<div>💡 ${bi(WS.steps[st.cur].hint)}</div>`;
+};
+$('code').addEventListener('input',()=>{st.codes[st.cur]=$('code').value; save();});
+$('code').addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault(); runCode(true);} });
+
+renderStep();
+startWorker();
+</script>
+</body>
+</html>

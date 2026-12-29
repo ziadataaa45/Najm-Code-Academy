@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كويز أساسيات Python | Najm Code Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/workshop_style.css">
+<style>
+.q{direction:ltr;text-align:left;border:1px solid #ddd;border-radius:12px;padding:14px;margin:14px 0}
+.q legend{font-weight:700;padding:0 6px}
+.q label{display:flex;gap:10px;align-items:center;border:1px solid #e3e3ee;border-radius:8px;padding:8px 10px;margin:8px 0;cursor:pointer}
+.q pre,.q code{font-family:'Fira Code',monospace}
+.q pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.q label.p{border-color:#1a8f4c;background:#e8f7ee;color:#14532d}
+.q label.f{border-color:#c0392b;background:#fdecea;color:#7f1d1d}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <img class="laptop" src="assets/header_right_logo.png" alt="صورة الهيدر اليمنى">
+  <div class="title"><h1>كويز: أساسيات <bdi>Python</bdi></h1><h2>20 سؤالًا للمراجعة</h2></div>
+  <div class="logo"><div class="najm">Najm</div><div class="ca">Code Academy</div>
+    <svg class="sw" viewBox="0 0 190 10"><path d="M2 6 Q60 12 188 2" stroke="#5b3fd0" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+</header>
+<div class="intro fade show">
+  <p>لتنجح في الكويز يجب أن تجيب إجابة صحيحة عن 18 سؤالًا على الأقل من 20.</p>
+</div>
+
+<section class="sec">
+  <div id="quiz"></div>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div>
+  <div class="ws-btns">
+    <button class="ws-btn chk" id="finish" type="button">✓ إنهاء الكويز</button>
+    <button class="ws-btn ghost" id="retry" type="button">↺ إعادة المحاولة</button>
+    <a class="ws-btn ghost" href="index.html">الخروج من الكويز</a>
+  </div>
+</section>
+<footer><img alt="Najm Code Academy" src="assets/footer_logo.png"></footer>
+</div>
+<script src="JS/najm-tools.js"></script>
+<script>
+const SAVE_PROGRESS = true;
+const KEY = 'najm-quiz-python-basics-v1';
+const PASS = 18;
+// [السؤال, الكود أو null, الاختيارات, رقم الإجابة الصحيحة بداية من 0]
+const Q = [
+["Which of the following functions is used to check if a variable matches a specific data type?",null,["isdata()","istype()","isvariable()","isinstance()"],3],
+["Which of the following is NOT a form of string concatenation?",null,[
+"developer = 'Jessica'\ngreeting = f'My name is {developer}.'",
+"developer = 'Jessica'\nage = 30\ngreeting = 'My name is ' + developer + ' and I am ' + str(age) + ' years old.'",
+"greeting = 'My name is '\ndeveloper = 'Jessica'\n\ngreeting += developer",
+"developer = 'Jessica'\ngreeting = 'My name is ' + developer + '.'"],0],
+["Which of the following functions returns the number of characters in a string?",null,["len()","counting()","iscount()","length()"],0],
+["What will `result` be in this example?","developer = 'Naomi'\n\nresult = developer.endswith('N') # ?",["Undefined","True","False","None"],2],
+["What happens when you add a float and an integer?",null,["The result will be `None`.","The result will be an error message.","The result will be an integer.","The result will be a float."],3],
+["Which of the following is the correct way to define a function?",null,[
+"set get_sum(num_1, num_2):\n    return num_1 + num_2",
+"def get_sum(num_1, num_2)\n    return num_1 + num_2",
+"def get_sum(num_1, num_2):\n    return num_1 + num_2",
+"def get_sum[num_1, num_2]:\n    return num_1 + num_2"],2],
+["What will be printed to the terminal?","def greet():\n    pass\n\nprint(greet()) # ?",["RangeError","TypeError","None","Null"],2],
+["Which of the following statements is false when naming variables?",null,["Variable names can only start with a letter or an underscore (`_`), not a number.","Variable names can contain letters (`a-z`, `A-Z`), digits (`0-9`), and underscores (`_`).","Variable names must be no longer than 10 characters; otherwise, Python will raise an error.","Variable names cannot be one of Python's reserved keywords such as `if`, `class`, or `def`."],2],
+["Which of the following is NOT a built-in data type in Python?",null,["Generic","NoneType","float","int"],0],
+["Which of the following will return a new string with all characters converted to uppercase?","developer = 'Jessica'",["developer.isupper()","developer.upper()","developer.toUpper()","developer.up()"],1],
+["Which of the following functions is used to get input from a user?",null,["read()","cout()","input()","prompt()"],2],
+["What will be the result for the following code?","message = 'Python is fun!'\n\nprint(message[0:6])  # ?",["fun","Py","is","Python"],3],
+["What does the `split()` method do?",null,["This method removes whitespace from the beginning and end of a string.","This method replaces part of a string with another string.","This method is used to split a string into a list of substrings.","This method joins a collection of strings with a separator."],2],
+["What will the following print to the terminal?","example_list = ['example', 'dashed', 'name']\n\njoined_str = ' '.join(example_list)\nprint(joined_str)  # ?",["dashed name","example dashed name","None","TypeError"],1],
+["Which of the following methods creates a table of one-to-one character mappings for translation?",null,["str.tran()","str.maketrans()","str.translations()","str.gettranslate()"],1],
+["What will be the result for the following code?","int_1 = 4\nint_2 = 2\n\nprint(int_1 ** int_2) # ?",["16","8","2","4"],0],
+["What will be returned from the `find()` method if no substring occurrences are found in a string?",null,["0","-2","-1","1"],2],
+["Which of the following methods counts how many times a substring appears in a string?",null,["hascount()","count()","counter()","counting()"],1],
+["What does floor division do in Python?",null,["This operator is used to raise a number to the power of another.","This operator is used to multiply two numbers and round up the result to the nearest whole number.","This operator is used to convert a float to an integer.","This operator is used to divide two numbers and round down the result to the nearest whole number."],3],
+["Which of the following functions is used to round a number to the nearest whole integer?",null,["ceil()","floor()","round()","float()"],2]
+];
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const rich = s => esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+
+let st = {a:{}, done:false};
+if(SAVE_PROGRESS){
+  try{ const o = JSON.parse(localStorage.getItem(KEY)||'null'); if(o && o.a) st = o; }catch(e){}
+}
+const save = () => { if(!SAVE_PROGRESS) return; try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+const score = () => Q.filter((q,i)=>st.a[i]===q[3]).length;
+
+function render(){
+  const passed = st.done && score()>=PASS;
+  $('quiz').innerHTML = Q.map(([q,code,opts,ans],i)=>`<fieldset class="q"><legend>${i+1}. ${rich(q)}</legend>${code?`<pre>${esc(code)}</pre>`:''}${opts.map((o,j)=>{
+    const mine = st.a[i]===j;
+    const cls = !st.done ? '' : (mine ? (j===ans?'p':'f') : (passed && j===ans ? 'p' : ''));
+    return `<label class="${cls}"><input type="radio" name="q${i}" data-q="${i}" value="${j}"${mine?' checked':''}${st.done?' disabled':''}>${o.includes('\n')?`<pre>${esc(o)}</pre>`:`<span>${rich(o)}</span>`}</label>`;
+  }).join('')}</fieldset>`).join('');
+  $('finish').disabled = st.done;
+  $('fb').className = st.done ? (passed?'fb ok':'fb no') : 'fb';
+  $('fb').textContent = st.done ? `نتيجتك ${score()} من ${Q.length}. ${passed?'مبروك، نجحت!':'تحتاج إلى 18 على الأقل، راجع وحاول مرة أخرى.'}` : '';
+}
+$('quiz').addEventListener('change',e=>{ st.a[e.target.dataset.q] = +e.target.value; save(); });
+$('finish').onclick = () => {
+  const left = Q.map((q,i)=>i).filter(i=>st.a[i]===undefined).map(i=>i+1);
+  if(left.length){ $('fb').className='fb no'; $('fb').textContent='أجب عن الأسئلة المتبقية: '+left.join('، '); return; }
+  st.done = true; save(); render();
+};
+$('retry').onclick = () => { st = {a:{}, done:false}; save(); render(); window.scrollTo(0,0); };
+render();
+</script>
+</body>
+</html>
