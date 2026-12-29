@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najm Code Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/workshop_style.css">
+</head>
+<body>
+<div class="page">
+
+<!-- ثابت: الهيدر (الشعار + عنوان الدرس يتولد من LESSON) -->
+<header>
+    <img class="laptop" src="assets/header_right_logo.png" alt="صورة الهيدر اليمنى">
+  <div class="title"><h1 id="h1"></h1><h2 id="h2"></h2></div>
+  <div class="logo"><div class="najm">Najm</div><div class="ca">Code Academy</div>
+    <svg class="sw" viewBox="0 0 190 10"><path d="M2 6 Q60 12 188 2" stroke="#5b3fd0" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+</header>
+<div class="intro fade">
+  <svg class="bulb" viewBox="0 0 70 80"><g stroke="#f5b82e" stroke-width="3" stroke-linecap="round"><path d="M35 3v8M8 18l6 5M62 18l-6 5M2 40h8M60 40h8"/></g><circle cx="35" cy="38" r="20" fill="#ffd54a"/><rect x="26" y="56" width="18" height="12" rx="3" fill="#3a46c8"/></svg>
+  <p id="intro"></p>
+</div>
+
+<main id="sections"></main>
+
+<div class="note fade">
+  <svg class="sticky" viewBox="0 0 100 90"><path d="M8 14h84v70H8z" fill="#fde28a"/><rect x="34" y="4" width="32" height="16" rx="3" fill="#3a56c8"/><text x="50" y="52" text-anchor="middle" font-size="19" font-weight="800" fill="#2a2a5a" font-family="Cairo" transform="rotate(-8 50 52)">ملاحظة</text></svg>
+  <p id="note"></p>
+  <svg class="star" viewBox="0 0 120 110"><path d="M60 6l16 34 37 4-28 25 8 37-33-19-33 19 8-37L7 44l37-4z" fill="#ffc93a" stroke="#f5a01a" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="4" fill="#3a2a1a"/><circle cx="72" cy="50" r="4" fill="#3a2a1a"/><path d="M52 62q9 9 18 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+</div>
+
+<!-- ثابت: الفوتر -->
+<footer><img alt="Najm Code Academy" src="assets/footer_logo.png"></footer>
+</div>
+<script>
+/* ============================================================
+   ✏️ هنا بس تعدّل محتوى الدرس. باقي الملف ما تلمسه.
+   أنواع الأقسام (type):
+     "text"  : عنوان + فقرات (+ رسمة الصندوق لو art:"box")
+     "code"  : شرح + معادلة + نقاط + صندوق كود تفاعلي
+     "cards" : مقدمة + بطاقات ملونة تفاعلية
+   ============================================================ */
+const LESSON = {
+  "title": "النطاقات (Ranges)",
+  "subtitle": "استخدام range مع الحلقات في",
+  "highlight": "Python",
+  "intro": "تولد الدالة range() متتالية من الأعداد الصحيحة، وتستخدم كثيرًا مع الحلقات.",
+  "sections": [
+    {
+      "type": "text",
+      "title": "معاملات range",
+      "paragraphs": [
+        "الصيغة هي range(start, stop, step).",
+        "المعامل stop وحده مطلوب، وهو نقطة النهاية ولا يدخل في المتتالية.",
+        "القيمة الافتراضية للبداية 0، وللخطوة 1."
+      ],
+      "art": "<svg class=\"art\" viewBox=\"0 0 300 250\" xmlns=\"http://www.w3.org/2000/svg\"><g class=\"b\"><rect x=\"60\" y=\"12\" width=\"180\" height=\"46\" rx=\"12\" fill=\"#7a5ae0\"/><text x=\"150\" y=\"41\" text-anchor=\"middle\" font-size=\"15\" fill=\"#fff\" font-family=\"Fira Code, monospace\">start = 0<\/text><\/g><path d=\"M150 60v20\" stroke=\"#f5a01a\" stroke-width=\"4\" stroke-linecap=\"round\"/><g class=\"b\"><rect x=\"60\" y=\"82\" width=\"180\" height=\"46\" rx=\"12\" fill=\"#16a05a\"/><text x=\"150\" y=\"111\" text-anchor=\"middle\" font-size=\"15\" fill=\"#fff\" font-family=\"Fira Code, monospace\">step = 1<\/text><\/g><path d=\"M150 130v20\" stroke=\"#f5a01a\" stroke-width=\"4\" stroke-linecap=\"round\"/><g class=\"b\"><rect x=\"60\" y=\"152\" width=\"180\" height=\"46\" rx=\"12\" fill=\"#2b7bf0\"/><text x=\"150\" y=\"181\" text-anchor=\"middle\" font-size=\"15\" fill=\"#fff\" font-family=\"Fira Code, monospace\">stop<\/text><\/g><text x=\"150\" y=\"236\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" font-family=\"Cairo\" style=\"fill:var(--ink)\">النهاية غير مشمولة<\/text><\/svg>"
+    },
+    {
+      "type": "code",
+      "title": "البداية والنهاية",
+      "intro": "اضغط على كل سطر:",
+      "lines": [
+        {
+          "code": "for num in range(3):",
+          "out": "من 0 إلى 2"
+        },
+        {
+          "code": "    print(num)",
+          "out": "0 ثم 1 ثم 2"
+        },
+        {
+          "code": "for num in range(1, 5):",
+          "out": "من 1 إلى 4"
+        },
+        {
+          "code": "    print(num)",
+          "out": "1 ثم 2 ثم 3 ثم 4"
+        }
+      ],
+      "wide": true,
+      "bullets": [
+        "العدد stop لا يطبع."
+      ]
+    },
+    {
+      "type": "code",
+      "title": "الخطوة (step)",
+      "intro": "تحدد مقدار الزيادة أو النقصان:",
+      "lines": [
+        {
+          "code": "for num in range(2, 11, 2):",
+          "out": "الأعداد الزوجية"
+        },
+        {
+          "code": "    print(num)",
+          "out": "2 ثم 4 ثم 6 ثم 8 ثم 10"
+        },
+        {
+          "code": "for num in range(40, 0, -10):",
+          "out": "عد تنازلي"
+        },
+        {
+          "code": "    print(num)",
+          "out": "40 ثم 30 ثم 20 ثم 10"
+        }
+      ],
+      "wide": true,
+      "bullets": [
+        "الخطوة السالبة تولد أعدادًا متناقصة."
+      ]
+    },
+    {
+      "type": "code",
+      "title": "أخطاء شائعة",
+      "intro": "تقبل range() الأعداد الصحيحة فقط:",
+      "lines": [
+        {
+          "code": "range()",
+          "out": "TypeError: range expected at least 1 argument, got 0"
+        },
+        {
+          "code": "range(3.4)",
+          "out": "TypeError: 'float' object cannot be interpreted as an integer"
+        }
+      ],
+      "wide": true,
+      "bullets": [
+        "الأعداد العشرية مثل 3.4 غير مقبولة."
+      ]
+    },
+    {
+      "type": "code",
+      "title": "تحويل range إلى قائمة",
+      "intro": "كائن range غير قابل للتعديل، أما القائمة فقابلة للتعديل:",
+      "lines": [
+        {
+          "code": "numbers = list(range(2, 11, 2))",
+          "out": "يحول النطاق إلى قائمة"
+        },
+        {
+          "code": "print(numbers)",
+          "out": "[2, 4, 6, 8, 10]"
+        }
+      ],
+      "wide": true,
+      "bullets": [
+        "تحول list() أي كائن قابل للتكرار إلى قائمة."
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "ملخص: range",
+      "intro": "اضغط على كل بطاقة لترى مثالًا:",
+      "cards": [
+        {
+          "color": "violet",
+          "name": "range(stop)",
+          "label": "النهاية",
+          "examples": [
+            "range(3)"
+          ],
+          "desc": "من 0 حتى ما قبل النهاية.",
+          "badge": "1",
+          "demo": "list(range(3))  # [0, 1, 2]"
+        },
+        {
+          "color": "green",
+          "name": "start",
+          "label": "البداية",
+          "examples": [
+            "range(1, 5)"
+          ],
+          "desc": "تبدأ من عدد تحدده.",
+          "badge": "2",
+          "demo": "list(range(1, 5))  # [1, 2, 3, 4]"
+        },
+        {
+          "color": "sky",
+          "name": "step",
+          "label": "الخطوة",
+          "examples": [
+            "range(2, 11, 2)"
+          ],
+          "desc": "مقدار الانتقال.",
+          "badge": "3",
+          "demo": "list(range(1, 8, 3))  # [1, 4, 7]"
+        },
+        {
+          "color": "orange",
+          "name": "list()",
+          "label": "قائمة",
+          "examples": [
+            "list(range(3))"
+          ],
+          "desc": "تحول النطاق إلى قائمة.",
+          "badge": "[ ]",
+          "demo": "list(range(3, 0, -1))  # [3, 2, 1]"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "اختبر نفسك",
+      "intro": "جاوب على الأسئلة التالية ثم اضغط «تحقق من الإجابات» لتعرف نتيجتك. ويمكنك العودة للصفحة الرئيسية في أي وقت.",
+      "home": "index.html",
+      "questions": [
+        {
+          "q": "فيم تستخدم الدالة range()؟",
+          "options": [
+            "لتوليد قائمة من القوائم.",
+            "لتوليد قائمة من النصوص.",
+            "لتوليد متتالية من الأعداد الصحيحة.",
+            "لتوليد قائمة من الحروف."
+          ],
+          "answer": 2
+        },
+        {
+          "q": "ما المعامل الوحيد المطلوب في range()؟",
+          "options": [
+            "stop",
+            "start",
+            "step",
+            "index"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "أي خطأ يظهر عند تنفيذ الكود التالي؟",
+          "options": [
+            "IndexError",
+            "RangeError",
+            "TypeError",
+            "SyntaxError"
+          ],
+          "answer": 2,
+          "code": "range()"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "تدرّب أكثر",
+      "intro": "أسئلة إضافية للتدريب (اختيارية). جاوب عنها ثم اضغط «تحقق من الإجابات».",
+      "home": "index.html",
+      "questions": [
+        {
+          "q": "ما ناتج الكود التالي؟",
+          "options": [
+            "[1, 2, 3, 4]",
+            "[0, 1, 2, 3]",
+            "[0, 1, 2, 3, 4]",
+            "[4]"
+          ],
+          "answer": 1,
+          "code": "print(list(range(4)))"
+        },
+        {
+          "q": "ما ناتج الكود التالي؟",
+          "options": [
+            "[5, 10, 15]",
+            "[0, 5, 10, 15]",
+            "[5, 6, 7]",
+            "[5, 10]"
+          ],
+          "answer": 0,
+          "code": "print(list(range(5, 20, 5)))"
+        },
+        {
+          "q": "ما ناتج الكود التالي؟",
+          "options": [
+            "[10, 7, 4, 1]",
+            "[10, 7, 4, 1, -2]",
+            "[1, 4, 7, 10]",
+            "[10, 7, 4]"
+          ],
+          "answer": 3,
+          "code": "print(list(range(10, 1, -3)))"
+        },
+        {
+          "q": "ما ناتج الكود التالي؟",
+          "options": [
+            "[5, 4, 3, 2, 1]",
+            "خطأ",
+            "[]",
+            "[1, 2, 3, 4, 5]"
+          ],
+          "answer": 2,
+          "code": "print(list(range(5, 1)))"
+        }
+      ]
+    }
+  ],
+  "note": "المعامل stop غير مشمول، و range تقبل الأعداد الصحيحة فقط."
+};
+/* ================== نهاية منطقة التعديل ================== */
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escA=s=>esc(s).replace(/"/g,'&quot;'); /* للقيم داخل خصائص HTML: تحمي علامات الاقتباس المزدوجة من قطع النص */
+const ar=t=>/[\u0600-\u06FF]/.test(t);
+const bi=t=>esc(t.replace(/\[[0-9A-Za-z_:\-]*\]|-\d+(?:\.\d+)?|[({<]?[A-Za-z][A-Za-z0-9_'\-=+*\/]*(?:\[[0-9A-Za-z_:\-]*\])?(?:\([A-Za-z0-9_'\-=+*\/ ,.()]*\))?(?:[ .,]+[A-Za-z0-9_'\-=+*\/<>][A-Za-z0-9_'\-=+*\/(){}<>]*)*[)}>]?/g,m=>'\u0001'+m+'\u0002')).replace(/\u0001/g,'<bdi>').replace(/\u0002/g,'</bdi>');
+const hl=s=>esc(s).replace(/(&quot;|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/g,m=>m==='&quot;'?m:`<span class="st">${m}</span>`)
+  .replace(/(^|[\s=(])(-?\d+(\.\d+)?)(?![^<]*>)/g,'$1<span class="num">$2</span>').replace(/ = /,' <span class="eq">=</span> ');
+const COLORS={green:'--green',sky:'--sky',pink:'--pink',orange:'--orange',violet:'--violet'};
+const BOX=`<svg class="art" viewBox="0 0 300 250"><g class="b"><ellipse cx="45" cy="52" rx="38" ry="30" fill="#1ea35a"/><text x="45" y="62" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Cairo">10</text></g><g class="b"><rect x="95" y="6" width="95" height="46" rx="20" fill="#2b7bf0"/><text x="142" y="38" text-anchor="middle" fill="#fff" font-size="24" font-weight="700" font-family="Cairo">"Hello"</text></g><g class="b"><ellipse cx="248" cy="54" rx="48" ry="30" fill="#ee3f86"/><text x="248" y="64" text-anchor="middle" fill="#fff" font-size="26" font-weight="800" font-family="Cairo">3.14</text></g><path d="M40 150l95-40 110 40-95 50z" fill="#e6b66a"/><path d="M40 150v60l110 38v-60z" fill="#d2994a"/><path d="M245 150v60l-95 38v-60z" fill="#be8538"/><path d="M40 150l-14-25 80-20 29 5zM245 150l22-26-80-18-22 7z" fill="#f0c882"/><text x="115" y="210" font-size="28" font-weight="800" fill="#2a1d5a" font-family="Cairo" transform="rotate(-20 115 210)">متغير</text></svg>`;
+
+const L=LESSON, $=id=>document.getElementById(id);
+document.title=L.title+' | Najm Code Academy';
+$('h1').innerHTML=bi(L.title);
+$('h2').innerHTML=bi(L.subtitle||'')+(L.highlight?` <span>${bi(L.highlight)}</span>`:'');
+$('intro').innerHTML=bi(L.intro); $('note').innerHTML=bi(L.note);
+
+$('sections').innerHTML=L.sections.map((s,i)=>{
+  const pill=`<div class="pill"><div class="n">${i+1}</div><div class="t">${bi(s.title)}</div></div>`;
+  let body='';
+  if(s.type==='text') body=`<div class="row"><div class="txt">${s.paragraphs.map(p=>`<p>${bi(p)}</p>`).join('')}</div>${s.art==='box'?BOX:(s.art||'')}</div>`;
+  if(s.type==='code') body=`<div class="row${s.wide?' wide':''}"><div class="info"><p>${bi(s.intro||'')}</p>`+
+    (s.formula?`<div class="formula"><span>${esc(s.formula[0])}</span><b>${esc(s.formula[1])}</b><span>${esc(s.formula[2])}</span></div>`:'')+
+    (s.bullets?`<ul>${s.bullets.map(b=>`<li>${bi(b)}</li>`).join('')}</ul>`:'')+`</div>
+    <div class="code"><div class="dots"><i></i><i></i><i></i></div>`+
+    s.lines.map((l,n)=>`<div class="ln" data-o="${escA(l.out||'')}"><span class="no">${n+1}</span><span>${hl(l.code)}</span></div>`).join('')+
+    `<div class="out">▶ اضغط على سطر</div></div></div>`;
+  if(s.type==='cards') body=`<p class="sub">${bi(s.intro||'')}</p><div class="types">`+s.cards.map((c,n)=>`
+    <div class="ty" style="--c:var(${COLORS[c.color]||'--green'})" data-demo="${escA(c.demo||'')}">
+      <div class="no">${n+1}</div><h4>${esc(c.name)} <small>(${esc(c.label)})</small></h4><div class="ex">مثال:</div>
+      <div class="chips">${c.examples.map(e=>`<span>${esc(e)}</span>`).join('')}</div><p>${bi(c.desc)}</p>
+      ${c.badge==='check'?'<div class="badge mk"><span class="ck">✓</span><span class="xx">✕</span></div>':`<div class="badge">${esc(c.badge)}</div>`}</div>`).join('')+
+    `</div><div class="demo">▶ اضغط على أي بطاقة لترى مثالًا</div>`;
+  if(s.type==='quiz') body=`<p class="sub">${bi(s.intro||'')}</p>`+s.questions.map((q,n)=>`<div class="qz" id="q${i}-${n}" data-a="${q.answer}"><div class="qt" dir="${ar(q.q)?'rtl':'ltr'}"><span class="qn">${n+1}</span><span>${bi(q.q)}</span></div>${q.code?`<pre class="qcode">${esc(q.code)}</pre>`:''}`+
+    q.options.map((o,k)=>`<label class="qo" dir="${ar(o)?'rtl':'ltr'}"><input type="radio" name="q${i}-${n}" value="${k}"><span>${bi(o)}</span></label>`).join('')+`</div>`).join('')+
+    `<div class="qbar" data-home="${esc(s.home||'#')}"><button class="qbtn" type="button">تحقق من الإجابات</button><a class="qhome" href="${esc(s.home||'#')}">العودة للصفحة الرئيسية</a></div><div class="qres" aria-live="polite"></div>`;
+  return `<section class="sec fade">${pill}${body}</section>`;
+}).join('');
+
+/* التفاعل */
+document.querySelectorAll('.sec').forEach(sec=>{
+  const out=sec.querySelector('.out');
+  sec.querySelectorAll('.ln').forEach(l=>l.onclick=()=>out.textContent='▶ '+l.dataset.o);
+  const demo=sec.querySelector('.demo');
+  sec.querySelectorAll('.ty').forEach(c=>c.onclick=()=>{
+    sec.querySelectorAll('.ty').forEach(x=>x.classList.remove('on'));c.classList.add('on');demo.textContent='>>> '+c.dataset.demo;});
+  const qb=sec.querySelector('.qbtn');
+  if(qb){
+    const res=sec.querySelector('.qres'), home=sec.querySelector('.qbar').dataset.home;
+    const qs=[...sec.querySelectorAll('.qz')];
+    const reset=()=>{res.className='qres';res.innerHTML='';qs.forEach(q=>q.classList.remove('ok','no'))};
+    sec.querySelectorAll('.qz input').forEach(r=>r.onchange=reset);
+    const links=ids=>ids.map(n=>`<a class="qgo" href="#q" data-t="${qs[n].id}">السؤال ${n+1}</a>`).join(' ');
+    qb.onclick=()=>{
+      const empty=[],bad=[];
+      qs.forEach((q,n)=>{q.classList.remove('ok','no');const c=q.querySelector('input:checked');
+        if(!c)empty.push(n);else if(+c.value===+q.dataset.a){q.classList.add('ok')}else{q.classList.add('no');bad.push(n)}});
+      if(empty.length){res.className='qres bad';res.innerHTML='لم تجب بعد على: '+links(empty);}
+      else if(bad.length){res.className='qres bad';res.innerHTML='هناك إجابة غير صحيحة في: '+links(bad)+'<br>راجع الإجابة وحاول مرة أخرى.';}
+      else{res.className='qres good';res.innerHTML='✓ أحسنت! أجبت على كل الأسئلة بشكل صحيح.';}
+      res.querySelectorAll('.qgo').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.t).scrollIntoView({behavior:'smooth',block:'center'})});
+    };
+  }
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+/* يضبط حجم خط صندوق الكود تلقائيًا حسب عرض الصندوق، فلا يخرج أي سطر عن حدوده */
+const MIN_FS=12;
+const fitCode=()=>{document.querySelectorAll('.code').forEach(box=>{
+  box.style.fontSize=''; box.classList.remove('wrapcode');
+  const lns=[...box.querySelectorAll('.ln')]; if(!lns.length)return;
+  let fs=parseFloat(getComputedStyle(box).fontSize)||24;
+  const over=()=>lns.some(l=>l.scrollWidth>l.clientWidth+1);
+  if(over()){
+    const r=Math.max(...lns.map(l=>l.scrollWidth/Math.max(l.clientWidth,1)));
+    fs=Math.max(fs/r*0.98,MIN_FS); box.style.fontSize=fs+'px';
+    for(let i=0;i<12&&over()&&fs>MIN_FS;i++){fs=Math.max(fs*0.95,MIN_FS);box.style.fontSize=fs+'px';}
+    if(over())box.classList.add('wrapcode');  /* أصغر حجم مقروء: نسمح للسطر بالنزول لسطر ثانٍ بدل تصغير الخط أكثر */
+  }
+});};
+fitCode();
+window.addEventListener('load',fitCode);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitCode);
+if(typeof ResizeObserver!=='undefined'){
+  const lastW=new WeakMap();
+  const ro=new ResizeObserver(es=>{let ch=false;es.forEach(e=>{const w=Math.round(e.contentRect.width);if(lastW.get(e.target)!==w){lastW.set(e.target,w);ch=true}});if(ch)fitCode();});
+  document.querySelectorAll('.code').forEach(b=>ro.observe(b));
+}else window.addEventListener('resize',fitCode);
+</script>
+<script src="JS/najm-tools.js"></script>
+</body>
+</html>

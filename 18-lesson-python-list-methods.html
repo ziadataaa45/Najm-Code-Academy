@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najm Code Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/workshop_style.css">
+</head>
+<body>
+<div class="page">
+
+<!-- ثابت: الهيدر (الشعار + عنوان الدرس يتولد من LESSON) -->
+<header>
+    <img class="laptop" src="assets/header_right_logo.png" alt="صورة الهيدر اليمنى">
+  <div class="title"><h1 id="h1"></h1><h2 id="h2"></h2></div>
+  <div class="logo"><div class="najm">Najm</div><div class="ca">Code Academy</div>
+    <svg class="sw" viewBox="0 0 190 10"><path d="M2 6 Q60 12 188 2" stroke="#5b3fd0" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+</header>
+<div class="intro fade">
+  <svg class="bulb" viewBox="0 0 70 80"><g stroke="#f5b82e" stroke-width="3" stroke-linecap="round"><path d="M35 3v8M8 18l6 5M62 18l-6 5M2 40h8M60 40h8"/></g><circle cx="35" cy="38" r="20" fill="#ffd54a"/><rect x="26" y="56" width="18" height="12" rx="3" fill="#3a46c8"/></svg>
+  <p id="intro"></p>
+</div>
+
+<main id="sections"></main>
+
+<div class="note fade">
+  <svg class="sticky" viewBox="0 0 100 90"><path d="M8 14h84v70H8z" fill="#fde28a"/><rect x="34" y="4" width="32" height="16" rx="3" fill="#3a56c8"/><text x="50" y="52" text-anchor="middle" font-size="19" font-weight="800" fill="#2a2a5a" font-family="Cairo" transform="rotate(-8 50 52)">ملاحظة</text></svg>
+  <p id="note"></p>
+  <svg class="star" viewBox="0 0 120 110"><path d="M60 6l16 34 37 4-28 25 8 37-33-19-33 19 8-37L7 44l37-4z" fill="#ffc93a" stroke="#f5a01a" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="4" fill="#3a2a1a"/><circle cx="72" cy="50" r="4" fill="#3a2a1a"/><path d="M52 62q9 9 18 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+</div>
+
+<!-- ثابت: الفوتر -->
+<footer><img alt="Najm Code Academy" src="assets/footer_logo.png"></footer>
+</div>
+<script>
+/* ============================================================
+   ✏️ هنا بس تعدّل محتوى الدرس. باقي الملف ما تلمسه.
+   أنواع الأقسام (type):
+     "text"  : عنوان + فقرات (+ رسمة الصندوق لو art:"box")
+     "code"  : شرح + معادلة + نقاط + صندوق كود تفاعلي
+     "cards" : مقدمة + بطاقات ملونة تفاعلية
+   ============================================================ */
+const LESSON = {
+  "title": "دوال القوائم (List Methods)",
+  "subtitle": "الدوال الشائعة للقوائم في",
+  "highlight": "Python",
+  "intro": "تعرفت في الدرس السابق على القوائم والوصول إلى عناصرها وتقطيعها. في هذا الدرس نتعرف على دوال شائعة مثل append() و pop() و sort().",
+  "sections": [
+    {
+      "type": "code",
+      "title": "الإضافة بالدالة append",
+      "intro": "تضيف append() عنصرًا واحدًا إلى نهاية القائمة. اضغط على كل سطر:",
+      "lines": [
+        {
+          "code": "numbers = [1, 2, 3, 4, 5]",
+          "out": "قائمة من خمسة أعداد"
+        },
+        {
+          "code": "numbers.append(6)",
+          "out": "يضيف 6 في النهاية"
+        },
+        {
+          "code": "print(numbers)",
+          "out": "[1, 2, 3, 4, 5, 6]"
+        },
+        {
+          "code": "even_numbers = [6, 8, 10]",
+          "out": "قائمة ثانية"
+        },
+        {
+          "code": "numbers.append(even_numbers)",
+          "out": "يضيف القائمة كلها كعنصر واحد"
+        },
+        {
+          "code": "print(numbers)",
+          "out": "[1, 2, 3, 4, 5, 6, [6, 8, 10]]"
+        }
+      ],
+      "wide": true,
+      "bullets": [
+        "عند إضافة قائمة بالدالة append تصبح قائمة متداخلة داخل الأولى."
+      ]
+    },
+    {
+      "type": "code",
+      "title": "إضافة عدة عناصر بالدالة extend",
+      "intro": "تضيف extend() عناصر قائمة أخرى واحدًا واحدًا إلى النهاية:",
+      "lines": [
+        {
+          "code": "numbers = [1, 2, 3, 4, 5]",
+          "out": "قائمة من خمسة أعداد"
+        },
+        {
+          "code": "even_numbers = [6, 8, 10]",
+          "out": "قائمة ثانية"
+        },
+        {
+          "code": "numbers.extend(even_numbers)",
+          "out": "يضيف 6 و 8 و 10"
+        },
+        {
+          "code": "print(numbers)",
+          "out": "[1, 2, 3, 4, 5, 6, 8, 10]"
+        }
+      ],
+      "wide": true,
+      "bullets": [
+        "لا توجد هنا قائمة متداخلة، بل قائمة أعداد فقط."
+      ]
+    },
+    {
+      "type": "code",
+      "title": "الإدراج بالدالة insert",
+      "intro": "تأخذ insert() وسيطين: الفهرس ثم العنصر الجديد:",
+      "lines": [
+        {
+          "code": "numbers = [1, 2, 3, 4, 5]",
+          "out": "قائمة من خمسة أعداد"
+        },
+        {
+          "code": "numbers.insert(2, 2.5)",
+          "out": "يدرج 2.5 عند الفهرس 2"
+        },
+        {
+          "code": "print(numbers)",
+          "out": "[1, 2, 2.5, 3, 4, 5]"
+        }
+      ],
+      "wide": true,
+      "bullets": [
+        "العناصر من الفهرس المحدد وما بعده تنتقل خطوة للأمام."
+      ]
+    },
+    {
+      "type": "code",
+      "title": "الحذف: remove و pop و clear",
+      "intro": "تحذف remove() بالقيمة، وتحذف pop() بالفهرس، وتفرغ clear() القائمة:",
+      "lines": [
+        {
+          "code": "numbers = [10, 20, 30, 40, 50, 50]",
+          "out": "قائمة فيها 50 مرتين"
+        },
+        {
+          "code": "numbers.remove(50)",
+          "out": "يحذف أول 50 فقط"
+        },
+        {
+          "code": "print(numbers)",
+          "out": "[10, 20, 30, 40, 50]"
+        },
+        {
+          "code": "numbers = [1, 2, 3, 4, 5]",
+          "out": "قائمة جديدة"
+        },
+        {
+          "code": "numbers.pop(1)",
+          "out": "ترجع 2 وتحذفه"
+        },
+        {
+          "code": "numbers.pop()",
+          "out": "ترجع 5 وتحذفه"
+        },
+        {
+          "code": "numbers.clear()",
+          "out": "تحذف كل العناصر"
+        },
+        {
+          "code": "print(numbers)",
+          "out": "[]"
+        }
+      ],
+      "wide": true,
+      "bullets": [
+        "تحذف remove() أول ظهور للقيمة فقط.",
+        "بدون فهرس تحذف pop() العنصر الأخير."
+      ]
+    },
+    {
+      "type": "code",
+      "title": "الترتيب: sort و sorted",
+      "intro": "ترتب sort() القائمة نفسها، وترجع sorted() قائمة جديدة مرتبة:",
+      "lines": [
+        {
+          "code": "numbers = [19, 2, 35, 1, 67, 41]",
+          "out": "أعداد غير مرتبة"
+        },
+        {
+          "code": "sorted_numbers = sorted(numbers)",
+          "out": "قائمة جديدة مرتبة"
+        },
+        {
+          "code": "print(numbers)",
+          "out": "[19, 2, 35, 1, 67, 41]"
+        },
+        {
+          "code": "print(sorted_numbers)",
+          "out": "[1, 2, 19, 35, 41, 67]"
+        },
+        {
+          "code": "numbers.sort()",
+          "out": "ترتب القائمة الأصلية"
+        },
+        {
+          "code": "print(numbers)",
+          "out": "[1, 2, 19, 35, 41, 67]"
+        }
+      ],
+      "wide": true,
+      "bullets": [
+        "تعمل sorted() مع أي كائن قابل للتكرار.",
+        "كلتاهما تقبل المعاملين الاختياريين key و reverse، وستتعرف عليهما في درس الصفوف."
+      ]
+    },
+    {
+      "type": "code",
+      "title": "العكس والبحث: reverse و index",
+      "intro": "تعكس reverse() القائمة نفسها، وترجع index() أول فهرس للعنصر:",
+      "lines": [
+        {
+          "code": "numbers = [6, 5, 4, 3, 2, 1]",
+          "out": "قائمة تنازلية"
+        },
+        {
+          "code": "numbers.reverse()",
+          "out": "تعكس ترتيب العناصر"
+        },
+        {
+          "code": "print(numbers)",
+          "out": "[1, 2, 3, 4, 5, 6]"
+        },
+        {
+          "code": "languages = ['Rust', 'Java', 'Python', 'C++']",
+          "out": "قائمة لغات"
+        },
+        {
+          "code": "languages.index('Java')",
+          "out": "1"
+        },
+        {
+          "code": "languages.index('JavaScript')",
+          "out": "ValueError: 'JavaScript' is not in list"
+        }
+      ],
+      "wide": true,
+      "bullets": [
+        "إذا لم يوجد العنصر تظهر الرسالة ValueError."
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "ملخص: دوال القوائم",
+      "intro": "اضغط على كل بطاقة لترى مثالًا:",
+      "cards": [
+        {
+          "color": "violet",
+          "name": "append / extend",
+          "label": "إضافة للنهاية",
+          "examples": [
+            "a.append(4)"
+          ],
+          "desc": "الأولى تضيف عنصرًا واحدًا، والثانية تضيف عدة عناصر.",
+          "badge": "+",
+          "demo": "a = [1]; a.extend([2, 3]); print(a)  # [1, 2, 3]"
+        },
+        {
+          "color": "green",
+          "name": "insert",
+          "label": "إدراج",
+          "examples": [
+            "a.insert(0, 9)"
+          ],
+          "desc": "تدرج عنصرًا عند فهرس محدد.",
+          "badge": "↓",
+          "demo": "a = [1, 2]; a.insert(0, 9); print(a)  # [9, 1, 2]"
+        },
+        {
+          "color": "pink",
+          "name": "remove / pop",
+          "label": "حذف",
+          "examples": [
+            "a.pop()"
+          ],
+          "desc": "الأولى بالقيمة، والثانية بالفهرس وترجع العنصر.",
+          "badge": "✕",
+          "demo": "a = [1, 2, 3]; print(a.pop())  # 3"
+        },
+        {
+          "color": "sky",
+          "name": "sort / reverse",
+          "label": "ترتيب وعكس",
+          "examples": [
+            "a.sort()"
+          ],
+          "desc": "تغيران القائمة نفسها.",
+          "badge": "⇅",
+          "demo": "a = [3, 1, 2]; a.sort(); print(a)  # [1, 2, 3]"
+        },
+        {
+          "color": "orange",
+          "name": "index",
+          "label": "بحث",
+          "examples": [
+            "a.index(2)"
+          ],
+          "desc": "ترجع أول فهرس للعنصر.",
+          "badge": "?",
+          "demo": "[5, 2, 2].index(2)  # 1"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "اختبر نفسك",
+      "intro": "جاوب على الأسئلة التالية ثم اضغط «تحقق من الإجابات» لتعرف نتيجتك. ويمكنك العودة للصفحة الرئيسية في أي وقت.",
+      "home": "index.html",
+      "questions": [
+        {
+          "q": "أي مما يلي يدرج العدد 2.5 عند الفهرس 2 بشكل صحيح؟",
+          "options": [
+            "numbers.insertInto(2.5, 2)",
+            "numbers.insert(2, 2.5)",
+            "numbers.insertInto(2, 2.5)",
+            "numbers.insert(2.5, 2)"
+          ],
+          "answer": 1,
+          "code": "numbers = [1, 2, 3, 4, 5]"
+        },
+        {
+          "q": "أي الدوال التالية تعكس القائمة نفسها؟",
+          "options": [
+            "reverse()",
+            "reversing()",
+            "reversedList()",
+            "reversingList()"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "أي مما يلي ليس من دوال القوائم؟",
+          "options": [
+            "pop()",
+            "clear()",
+            "splice()",
+            "append()"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "تدرّب أكثر",
+      "intro": "أسئلة إضافية للتدريب (اختيارية). جاوب عنها ثم اضغط «تحقق من الإجابات».",
+      "home": "index.html",
+      "questions": [
+        {
+          "q": "ما ناتج الكود التالي؟",
+          "options": [
+            "[1, 2, 3, 4]",
+            "[1, 2, [3, 4]]",
+            "[3, 4, 1, 2]",
+            "خطأ"
+          ],
+          "answer": 1,
+          "code": "a = [1, 2]\na.append([3, 4])\nprint(a)"
+        },
+        {
+          "q": "ما ناتج الكود التالي؟",
+          "options": [
+            "[5, 7]",
+            "[7]",
+            "[7, 5]",
+            "[5, 7, 5]"
+          ],
+          "answer": 2,
+          "code": "a = [5, 7, 5]\na.remove(5)\nprint(a)"
+        },
+        {
+          "q": "ما ناتج الكود التالي؟",
+          "options": [
+            "30",
+            "10",
+            "[10, 20]",
+            "None"
+          ],
+          "answer": 0,
+          "code": "a = [10, 20, 30]\nprint(a.pop())"
+        },
+        {
+          "q": "ما ناتج الكود التالي؟",
+          "options": [
+            "[1, 2, 3]",
+            "None",
+            "[2, 1, 3]",
+            "[3, 1, 2]"
+          ],
+          "answer": 3,
+          "code": "a = [3, 1, 2]\nb = sorted(a)\nprint(a)"
+        },
+        {
+          "q": "ما ناتج الكود التالي؟",
+          "options": [
+            "[1, 2, 3]",
+            "None",
+            "[3, 1, 2]",
+            "خطأ"
+          ],
+          "answer": 1,
+          "code": "a = [3, 1, 2]\nprint(a.sort())"
+        }
+      ]
+    }
+  ],
+  "note": "دوال append و extend و insert و remove و sort و reverse تغير القائمة نفسها، أما sorted فترجع قائمة جديدة."
+};
+/* ================== نهاية منطقة التعديل ================== */
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escA=s=>esc(s).replace(/"/g,'&quot;'); /* للقيم داخل خصائص HTML: تحمي علامات الاقتباس المزدوجة من قطع النص */
+const ar=t=>/[\u0600-\u06FF]/.test(t);
+const bi=t=>esc(t.replace(/\[[0-9A-Za-z_:\-]*\]|-\d+(?:\.\d+)?|[({<]?[A-Za-z][A-Za-z0-9_'\-=+*\/]*(?:\[[0-9A-Za-z_:\-]*\])?(?:\([A-Za-z0-9_'\-=+*\/ ,.()]*\))?(?:[ .,]+[A-Za-z0-9_'\-=+*\/<>][A-Za-z0-9_'\-=+*\/(){}<>]*)*[)}>]?/g,m=>'\u0001'+m+'\u0002')).replace(/\u0001/g,'<bdi>').replace(/\u0002/g,'</bdi>');
+const hl=s=>esc(s).replace(/(&quot;|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/g,m=>m==='&quot;'?m:`<span class="st">${m}</span>`)
+  .replace(/(^|[\s=(])(-?\d+(\.\d+)?)(?![^<]*>)/g,'$1<span class="num">$2</span>').replace(/ = /,' <span class="eq">=</span> ');
+const COLORS={green:'--green',sky:'--sky',pink:'--pink',orange:'--orange',violet:'--violet'};
+const BOX=`<svg class="art" viewBox="0 0 300 250"><g class="b"><ellipse cx="45" cy="52" rx="38" ry="30" fill="#1ea35a"/><text x="45" y="62" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" font-family="Cairo">10</text></g><g class="b"><rect x="95" y="6" width="95" height="46" rx="20" fill="#2b7bf0"/><text x="142" y="38" text-anchor="middle" fill="#fff" font-size="24" font-weight="700" font-family="Cairo">"Hello"</text></g><g class="b"><ellipse cx="248" cy="54" rx="48" ry="30" fill="#ee3f86"/><text x="248" y="64" text-anchor="middle" fill="#fff" font-size="26" font-weight="800" font-family="Cairo">3.14</text></g><path d="M40 150l95-40 110 40-95 50z" fill="#e6b66a"/><path d="M40 150v60l110 38v-60z" fill="#d2994a"/><path d="M245 150v60l-95 38v-60z" fill="#be8538"/><path d="M40 150l-14-25 80-20 29 5zM245 150l22-26-80-18-22 7z" fill="#f0c882"/><text x="115" y="210" font-size="28" font-weight="800" fill="#2a1d5a" font-family="Cairo" transform="rotate(-20 115 210)">متغير</text></svg>`;
+
+const L=LESSON, $=id=>document.getElementById(id);
+document.title=L.title+' | Najm Code Academy';
+$('h1').innerHTML=bi(L.title);
+$('h2').innerHTML=bi(L.subtitle||'')+(L.highlight?` <span>${bi(L.highlight)}</span>`:'');
+$('intro').innerHTML=bi(L.intro); $('note').innerHTML=bi(L.note);
+
+$('sections').innerHTML=L.sections.map((s,i)=>{
+  const pill=`<div class="pill"><div class="n">${i+1}</div><div class="t">${bi(s.title)}</div></div>`;
+  let body='';
+  if(s.type==='text') body=`<div class="row"><div class="txt">${s.paragraphs.map(p=>`<p>${bi(p)}</p>`).join('')}</div>${s.art==='box'?BOX:(s.art||'')}</div>`;
+  if(s.type==='code') body=`<div class="row${s.wide?' wide':''}"><div class="info"><p>${bi(s.intro||'')}</p>`+
+    (s.formula?`<div class="formula"><span>${esc(s.formula[0])}</span><b>${esc(s.formula[1])}</b><span>${esc(s.formula[2])}</span></div>`:'')+
+    (s.bullets?`<ul>${s.bullets.map(b=>`<li>${bi(b)}</li>`).join('')}</ul>`:'')+`</div>
+    <div class="code"><div class="dots"><i></i><i></i><i></i></div>`+
+    s.lines.map((l,n)=>`<div class="ln" data-o="${escA(l.out||'')}"><span class="no">${n+1}</span><span>${hl(l.code)}</span></div>`).join('')+
+    `<div class="out">▶ اضغط على سطر</div></div></div>`;
+  if(s.type==='cards') body=`<p class="sub">${bi(s.intro||'')}</p><div class="types">`+s.cards.map((c,n)=>`
+    <div class="ty" style="--c:var(${COLORS[c.color]||'--green'})" data-demo="${escA(c.demo||'')}">
+      <div class="no">${n+1}</div><h4>${esc(c.name)} <small>(${esc(c.label)})</small></h4><div class="ex">مثال:</div>
+      <div class="chips">${c.examples.map(e=>`<span>${esc(e)}</span>`).join('')}</div><p>${bi(c.desc)}</p>
+      ${c.badge==='check'?'<div class="badge mk"><span class="ck">✓</span><span class="xx">✕</span></div>':`<div class="badge">${esc(c.badge)}</div>`}</div>`).join('')+
+    `</div><div class="demo">▶ اضغط على أي بطاقة لترى مثالًا</div>`;
+  if(s.type==='quiz') body=`<p class="sub">${bi(s.intro||'')}</p>`+s.questions.map((q,n)=>`<div class="qz" id="q${i}-${n}" data-a="${q.answer}"><div class="qt" dir="${ar(q.q)?'rtl':'ltr'}"><span class="qn">${n+1}</span><span>${bi(q.q)}</span></div>${q.code?`<pre class="qcode">${esc(q.code)}</pre>`:''}`+
+    q.options.map((o,k)=>`<label class="qo" dir="${ar(o)?'rtl':'ltr'}"><input type="radio" name="q${i}-${n}" value="${k}"><span>${bi(o)}</span></label>`).join('')+`</div>`).join('')+
+    `<div class="qbar" data-home="${esc(s.home||'#')}"><button class="qbtn" type="button">تحقق من الإجابات</button><a class="qhome" href="${esc(s.home||'#')}">العودة للصفحة الرئيسية</a></div><div class="qres" aria-live="polite"></div>`;
+  return `<section class="sec fade">${pill}${body}</section>`;
+}).join('');
+
+/* التفاعل */
+document.querySelectorAll('.sec').forEach(sec=>{
+  const out=sec.querySelector('.out');
+  sec.querySelectorAll('.ln').forEach(l=>l.onclick=()=>out.textContent='▶ '+l.dataset.o);
+  const demo=sec.querySelector('.demo');
+  sec.querySelectorAll('.ty').forEach(c=>c.onclick=()=>{
+    sec.querySelectorAll('.ty').forEach(x=>x.classList.remove('on'));c.classList.add('on');demo.textContent='>>> '+c.dataset.demo;});
+  const qb=sec.querySelector('.qbtn');
+  if(qb){
+    const res=sec.querySelector('.qres'), home=sec.querySelector('.qbar').dataset.home;
+    const qs=[...sec.querySelectorAll('.qz')];
+    const reset=()=>{res.className='qres';res.innerHTML='';qs.forEach(q=>q.classList.remove('ok','no'))};
+    sec.querySelectorAll('.qz input').forEach(r=>r.onchange=reset);
+    const links=ids=>ids.map(n=>`<a class="qgo" href="#q" data-t="${qs[n].id}">السؤال ${n+1}</a>`).join(' ');
+    qb.onclick=()=>{
+      const empty=[],bad=[];
+      qs.forEach((q,n)=>{q.classList.remove('ok','no');const c=q.querySelector('input:checked');
+        if(!c)empty.push(n);else if(+c.value===+q.dataset.a){q.classList.add('ok')}else{q.classList.add('no');bad.push(n)}});
+      if(empty.length){res.className='qres bad';res.innerHTML='لم تجب بعد على: '+links(empty);}
+      else if(bad.length){res.className='qres bad';res.innerHTML='هناك إجابة غير صحيحة في: '+links(bad)+'<br>راجع الإجابة وحاول مرة أخرى.';}
+      else{res.className='qres good';res.innerHTML='✓ أحسنت! أجبت على كل الأسئلة بشكل صحيح.';}
+      res.querySelectorAll('.qgo').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.t).scrollIntoView({behavior:'smooth',block:'center'})});
+    };
+  }
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+/* يضبط حجم خط صندوق الكود تلقائيًا حسب عرض الصندوق، فلا يخرج أي سطر عن حدوده */
+const MIN_FS=12;
+const fitCode=()=>{document.querySelectorAll('.code').forEach(box=>{
+  box.style.fontSize=''; box.classList.remove('wrapcode');
+  const lns=[...box.querySelectorAll('.ln')]; if(!lns.length)return;
+  let fs=parseFloat(getComputedStyle(box).fontSize)||24;
+  const over=()=>lns.some(l=>l.scrollWidth>l.clientWidth+1);
+  if(over()){
+    const r=Math.max(...lns.map(l=>l.scrollWidth/Math.max(l.clientWidth,1)));
+    fs=Math.max(fs/r*0.98,MIN_FS); box.style.fontSize=fs+'px';
+    for(let i=0;i<12&&over()&&fs>MIN_FS;i++){fs=Math.max(fs*0.95,MIN_FS);box.style.fontSize=fs+'px';}
+    if(over())box.classList.add('wrapcode');  /* أصغر حجم مقروء: نسمح للسطر بالنزول لسطر ثانٍ بدل تصغير الخط أكثر */
+  }
+});};
+fitCode();
+window.addEventListener('load',fitCode);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitCode);
+if(typeof ResizeObserver!=='undefined'){
+  const lastW=new WeakMap();
+  const ro=new ResizeObserver(es=>{let ch=false;es.forEach(e=>{const w=Math.round(e.contentRect.width);if(lastW.get(e.target)!==w){lastW.set(e.target,w);ch=true}});if(ch)fitCode();});
+  document.querySelectorAll('.code').forEach(b=>ro.observe(b));
+}else window.addEventListener('resize',fitCode);
+</script>
+<script src="JS/najm-tools.js"></script>
+</body>
+</html>
